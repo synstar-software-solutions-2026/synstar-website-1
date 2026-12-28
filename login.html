@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login &amp; Register — Syn Star Staffing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/login.css" />
+  <style>
+    /* Cyber Neon Dark (#000000, #00A3FE, #FC1D95) Theme + Professional Spacing */
+    html, body {
+      background: radial-gradient(circle at 15% 20%, rgba(0, 163, 254, 0.28) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 80%, rgba(252, 29, 149, 0.28) 0%, transparent 45%),
+                  #000000 !important;
+      background-color: #000000 !important;
+      color: #ffffff !important;
+    }
+    .auth-wrapper, .login-container, .split-container, .auth-box, .right-panel, .left-panel, .login-wrapper,
+    .auth-page, .login-page, .login-modal, .auth-modal, .modal-card, .split-box, main, section,
+    .crextio-right, .crextio-left, .crextio-wrapper {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+    }
+    .close-btn, .auth-close, button[aria-label="Close"] {
+      display: none !important;
+    }
+    [class*="card"], [class*="panel"], form, .auth-card, .login-card {
+      background: rgba(10, 10, 14, 0.85) !important;
+      backdrop-filter: blur(16px) !important;
+      border: 1px solid rgba(0, 163, 254, 0.4) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75) !important;
+      color: #ffffff !important;
+      padding: 28px 26px !important;
+    }
+    form .form-group, form .input-group, form > div {
+      margin-bottom: 16px !important;
+    }
+    label {
+      display: block !important;
+      margin-bottom: 8px !important;
+      letter-spacing: 0.04em !important;
+    }
+    input, select, textarea {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      border-radius: 10px !important;
+      color: #ffffff !important;
+    }
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.55) !important;
+    }
+    label, h1, h2, h3, h4, p, span, a {
+      color: #ffffff !important;
+    }
+  </style>
+  <meta name="robots" content="noindex, follow" />
+</head>
+<body class="crextio-page">
+  <div class="crextio-shell">
+    <div class="crextio-card">
+      <!-- LEFT PANEL: Form -->
+      <div class="crextio-left">
+        <a href="index.html" class="crextio-brand">SYN STAR</a>
+
+        <div class="crextio-form-box">
+          <h1 class="crextio-title" id="authTitle">Create an account</h1>
+          <p class="crextio-subtitle" id="authSubtitle">Sign up and explore dream opportunities</p>
+
+          <div id="authAlert" class="auth-alert" role="alert" hidden></div>
+
+          <!-- REGISTER FORM -->
+          <form id="registerFormPanel" class="crextio-form" novalidate>
+            <div class="two-col-row">
+              <div class="field-group">
+                <label for="regFirstName" class="field-label">First name</label>
+                <input type="text" id="regFirstName" name="firstName" placeholder="John" autocomplete="given-name" required />
+              </div>
+              <div class="field-group">
+                <label for="regLastName" class="field-label">Last name</label>
+                <input type="text" id="regLastName" name="lastName" placeholder="Doe" autocomplete="family-name" required />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="regEmail" class="field-label">Email</label>
+              <input type="email" id="regEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+
+            <div class="field-group">
+              <label for="regPassword" class="field-label">Password</label>
+              <div class="input-wrap">
+                <input type="password" id="regPassword" name="password" placeholder="8+ chars, letter, number &amp; symbol" autocomplete="new-password" required />
+                <button type="button" class="eye-toggle" data-target="regPassword" aria-label="Show password">
+                  <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.1A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a18.2 18.2 0 0 1-3.2 4.3"/><path d="M6.6 6.6A18.5 18.5 0 0 0 2 12s3.5 7 10 7a9.9 9.9 0 0 0 4.4-1"/></svg>
+                </button>
+              </div>
+              <div class="strength-wrap" id="strengthWrap">
+                <div class="strength-bars"><span class="strength-seg"></span><span class="strength-seg"></span><span class="strength-seg"></span><span class="strength-seg"></span></div>
+                <span class="strength-label" id="strengthLabel">STRENGTH</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="regConfirmPassword" class="field-label">Confirm password</label>
+              <div class="input-wrap">
+                <input type="password" id="regConfirmPassword" name="confirmPassword" placeholder="Re-enter password" autocomplete="new-password" required />
+                <button type="button" class="eye-toggle" data-target="regConfirmPassword" aria-label="Show confirm password">
+                  <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.1A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a18.2 18.2 0 0 1-3.2 4.3"/><path d="M6.6 6.6A18.5 18.5 0 0 0 2 12s3.5 7 10 7a9.9 9.9 0 0 0 4.4-1"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <label class="checkbox-label">
+              <input type="checkbox" id="agreeTerms" name="agreeTerms" required />
+              <span>I agree to the Terms &amp; Conditions</span>
+            </label>
+
+            <button type="submit" class="submit-btn" id="registerSubmitBtn">
+              <span class="btn-text">Submit</span>
+              <span class="btn-spinner" aria-hidden="true" hidden></span>
+            </button>
+          </form>
+
+          <!-- LOGIN FORM -->
+          <form id="loginFormPanel" class="crextio-form" novalidate hidden>
+            <div class="field-group">
+              <label for="loginEmail" class="field-label">Email</label>
+              <input type="email" id="loginEmail" name="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+
+            <div class="field-group">
+              <label for="loginPassword" class="field-label">Password</label>
+              <div class="input-wrap">
+                <input type="password" id="loginPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required />
+                <button type="button" class="eye-toggle" data-target="loginPassword" aria-label="Show password">
+                  <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.1A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a18.2 18.2 0 0 1-3.2 4.3"/><path d="M6.6 6.6A18.5 18.5 0 0 0 2 12s3.5 7 10 7a9.9 9.9 0 0 0 4.4-1"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row-between">
+              <label class="checkbox-label"><input type="checkbox" id="rememberMe" name="rememberMe" /><span>Remember me</span></label>
+              <a href="forgot-password.html" class="text-link">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="submit-btn" id="loginSubmitBtn">
+              <span class="btn-text">Sign in</span>
+              <span class="btn-spinner" aria-hidden="true" hidden></span>
+            </button>
+          </form>
+
+          <!-- Social Button -->
+          <div class="social-row single-social">
+            <button type="button" class="social-pill" id="googleAuthBtn">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+                <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.1-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.9z"/>
+                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.9C3.5 21.3 7.4 24 12 24z"/>
+              </svg>
+              <span>Google</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="crextio-footer">
+          <span id="togglePrompt">Have any account? <button type="button" class="inline-toggle" id="switchModeBtn">Sign in</button></span>
+          <a href="terms.html" class="text-link">Terms &amp; Conditions</a>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: Mascot Photo -->
+      <div class="crextio-right">
+        <a href="index.html" class="close-btn" aria-label="Back to home">✕</a>
+        <div class="mascot-welcome-header">
+          <span class="mascot-logo-text">SYN STAR</span>
+          <span class="mascot-welcome-text">Welcome!</span>
+        </div>
+        <div id="loginVintageBook" style="width:100%;max-width:350px;min-height:440px;margin:0 auto;background:linear-gradient(145deg,#091945 0%,#1d4ed8 58%,#dbeafe 100%);border:3px solid #ffffff;border-left:18px solid #061233;border-radius:4px 14px 14px 4px;box-shadow:inset 0 0 0 6px rgba(255,255,255,0.22),6px 6px 0 #e2e8f0,10px 10px 0 #cbd5e1,0 26px 55px rgba(0,0,0,0.75);padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;position:relative;perspective:1400px;transition:transform 0.7s cubic-bezier(0.22,1,0.36,1);" onclick="flipLoginBook()">
+          <div style="text-align:center;margin-bottom:8px;">
+            <img src="images/synstar-logo.jpg" alt="Syn Star Logo" style="width:58px;height:58px;object-fit:contain;border-radius:14px;padding:4px;background:#ffffff;border:2px solid #00A3FE;box-shadow:0 0 18px rgba(0,163,254,0.55),0 0 28px rgba(252,29,149,0.35);display:inline-block;" />
+          </div>
+          <div id="loginBookPageContent" style="background:transparent;color:#EAAA00 !important;border:1px solid rgba(234,170,0,0.45);border-radius:8px;padding:28px 20px;min-height:270px;display:flex;flex-direction:column;justify-content:center;text-align:center;transform-origin:left center;transition:opacity 0.65s ease,transform 0.85s cubic-bezier(0.22,1,0.36,1);">
+            <div style="font-size:10px;font-weight:700;letter-spacing:0.2em;color:#DDE3E8 !important;margin-bottom:10px;" id="lbPageNum">ROYAL CHRONICLE</div>
+            <h3 style="font-family:'Cinzel','Playfair Display',Georgia,serif;font-size:30px;letter-spacing:0.1em;color:#EAAA00 !important;margin:0;" id="lbPageTitle">SYN STAR</h3>
+            <p style="font-size:14px;line-height:1.7;color:#3a2718 !important;margin:0;display:none;" id="lbPageBody"></p>
+          </div>
+          <div style="text-align:center;font-size:11px;letter-spacing:0.16em;color:#EAAA00 !important;" id="lbHint">TAP TO OPEN THE ROYAL BOOK →</div>
+        </div>
+        <script>
+          (function(){
+            var pages = [
+              { n:'TEAM 01 / 05 · LEADERSHIP', t:'Yuvaraj .S', b:'Managing Director', img:'images/team/md.jpg' },
+              { n:'TEAM 02 / 05 · LEADERSHIP', t:'Pavithra', b:'HR Manager', img:'images/team/pavithra.jpg' },
+              { n:'TEAM 03 / 05 · TALENT', t:'Manjula', b:'Recruiter', img:'images/team/manjula.jpg' },
+              { n:'TEAM 04 / 05 · HUMAN RESOURCES', t:'Aadhi N', b:'HR Executive', img:'images/team/aadhi.jpg' },
+              { n:'TEAM 05 / 05 · MANAGEMENT', t:'Karthikeyan', b:'Manager - Talent Acquisition', img:'images/team/karthikeyan.jpg' }
+            ];
+            var idx = -1;
+            window.flipLoginBook = function(){
+              var box = document.getElementById('loginBookPageContent');
+              var body = document.getElementById('lbPageBody');
+              var title = document.getElementById('lbPageTitle');
+              var num = document.getElementById('lbPageNum');
+              idx = (idx + 1) % pages.length;
+              box.style.transition = 'opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)';
+              box.style.opacity = '0';
+              box.style.transform = 'translateY(10px) scale(0.98)';
+              setTimeout(function(){
+                box.style.background = '#f5e8cc';
+                box.style.border = '2px solid #8c6d46';
+                box.style.textAlign = 'center';
+                num.style.color = '#8c5e2d';
+                title.style.setProperty('color', '#0f172a', 'important');
+                title.style.fontSize = '22px';
+                title.style.marginBottom = '6px';
+                body.style.display = 'block';
+                num.textContent = pages[idx].n;
+                title.textContent = pages[idx].t;
+                body.innerHTML = (pages[idx].img ? '<img src="' + pages[idx].img + '" alt="' + pages[idx].t + '" style="width:130px;height:150px;object-fit:cover;object-position:center 25%;border-radius:12px;border:2px solid #8c6d46;margin:8px auto 12px;display:block;" />' : '') + '<div style="font-size:15px;font-weight:700;color:#4a3520;">' + pages[idx].b + '</div>';
+                document.getElementById('lbHint').textContent = 'TAP FOR NEXT TEAM MEMBER →';
+                box.style.opacity = '1';
+                box.style.transform = 'translateY(0) scale(1)';
+              }, 550);
+            };
+            window.flipLoginBook();
+            setInterval(window.flipLoginBook, 4500);
+          })();
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/login.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('switchModeBtn');
+      if (!btn) return;
+      var txt = btn.textContent.toLowerCase();
+      if (window.location.search.indexOf('mode=register') !== -1) {
+        if (txt.indexOf('sign up') !== -1) btn.click();
+      } else {
+        if (txt.indexOf('sign in') !== -1) btn.click();
+      }
+    });
+  </script>
+</body>
+</html>

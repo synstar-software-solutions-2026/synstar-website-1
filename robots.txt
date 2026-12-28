@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /admin-login.html
+Disallow: /admin-dashboard.html
+Disallow: /admin-create-admin.html
+Disallow: /admin-create-job.html
+Disallow: /admin-create-blog.html
+Disallow: /admin-blogs.html
+Disallow: /api/
+
+Sitemap: https://synstarstaffing.com/sitemap.xml

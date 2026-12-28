@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add / Edit Admin | Syn Star Admin</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('synstar_adm_theme') || 'slate';
+      document.documentElement.setAttribute('data-adm-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/admin-theme.css" />
+  <style>
+    .ca-wrap { max-width: 920px; margin: 28px auto; padding: 0 16px 60px; }
+    .ca-card { background: var(--adm-surface); border: 1px solid var(--adm-border); border-radius: 12px; padding: 22px; box-shadow: var(--adm-shadow); margin-bottom: 18px; }
+    .ca-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .ca-lbl { display: block; font-size: 11.5px; font-weight: 700; color: var(--adm-muted); text-transform: uppercase; margin: 10px 0 6px; }
+    .ca-inp { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--adm-border); background: var(--adm-surface); color: var(--adm-text); font-size: 13.5px; }
+    .perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+    .perm-item { border: 1px solid var(--adm-border); border-radius: 10px; padding: 12px; background: var(--adm-surface-2); }
+    @media (max-width: 720px) { .ca-row-2 { grid-template-columns: 1fr; } }
+  </style>
+  <style>
+    /* Black & Red Page Background + Blue & Black Cards & Forms (Matching User Dashboard) */
+    html, body {
+      background: linear-gradient(145deg, #09090b 0%, #240408 55%, #09090b 100%) !important;
+      background-image: linear-gradient(145deg, #09090b 0%, #240408 55%, #09090b 100%) !important;
+      color: #ffffff !important;
+    }
+    aside, .sidebar, [class*="sidebar"], [class*="card"], [class*="panel"], form {
+      background: linear-gradient(135deg, #090d1a 0%, #172554 55%, #09090b 100%) !important;
+      backdrop-filter: none !important;
+      border: 1px solid rgba(59, 130, 246, 0.35) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55) !important;
+      color: #ffffff !important;
+    }
+    input, select, textarea {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      border-radius: 10px !important;
+      color: #ffffff !important;
+    }
+    label, h1, h2, h3, h4, p, span { color: #ffffff !important; }
+  </style>
+</head>
+<body>
+  <div class="ca-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+      <div>
+        <h1 id="caTitle" style="margin:0;font-size:22px;font-weight:800;">🛡 Add Admin</h1>
+        <div style="font-size:12.5px;color:var(--adm-muted);margin-top:2px;">Dashboard / Admin Management / Create</div>
+      </div>
+      <a href="admin-dashboard.html" class="adm-btn" style="text-decoration:none;padding:9px 16px;">← Back</a>
+    </div>
+
+    <form id="caForm">
+      <div class="ca-card">
+        <h3 style="margin:0 0 10px;font-size:16px;">1. Basic Information</h3>
+        <div class="ca-row-2">
+          <div><label class="ca-lbl">FULL NAME *</label><input type="text" id="caName" class="ca-inp" required /></div>
+          <div><label class="ca-lbl">EMAIL ADDRESS *</label><input type="email" id="caEmail" class="ca-inp" required /></div>
+        </div>
+        <label class="ca-lbl">MOBILE NUMBER (10-DIGIT) *</label>
+        <input type="tel" id="caMobile" class="ca-inp" placeholder="+91 9876543210" required />
+      </div>
+
+      <div class="ca-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <h3 style="margin:0;font-size:16px;">2. Role &amp; Permissions</h3>
+          <span id="permSummary" style="font-size:12.5px;font-weight:700;color:var(--adm-primary);">0 of 11 modules enabled</span>
+        </div>
+        <label class="ca-lbl">ROLE</label>
+        <select id="caRole" class="ca-inp">
+          <option value="sub_admin">Sub Admin</option>
+          <option value="employee">Employee</option>
+          <option value="super_admin">Super Admin</option>
+        </select>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button type="button" id="selAllPerm" class="adm-btn" style="padding:6px 12px;font-size:12px;">Select all</button>
+          <button type="button" id="clrAllPerm" class="adm-btn" style="padding:6px 12px;font-size:12px;background:#64748b;">Clear all</button>
+        </div>
+        <div class="perm-grid" id="permGrid"></div>
+      </div>
+
+      <div class="ca-card" id="caPassCard">
+        <h3 style="margin:0 0 10px;font-size:16px;">3. Set Your Password</h3>
+        <button type="button" id="genPassBtn" class="adm-btn" style="padding:6px 12px;font-size:12px;margin-bottom:10px;">⚡ Generate strong password &amp; Copy</button>
+        <div class="ca-row-2">
+          <div><label class="ca-lbl">PASSWORD *</label><input type="password" id="caPass" class="ca-inp" placeholder="Min 10 chars, upper, lower, number, symbol" /></div>
+          <div><label class="ca-lbl">CONFIRM PASSWORD *</label><input type="password" id="caConf" class="ca-inp" /></div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;cursor:pointer;">
+          <input type="checkbox" id="caMustChange" checked /> Require password change at first login
+        </label>
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:flex-end;">
+        <a href="admin-dashboard.html" class="adm-btn" style="background:#64748b;text-decoration:none;padding:11px 20px;">Cancel</a>
+        <button type="submit" class="adm-btn" style="padding:11px 24px;font-weight:700;">Create Account</button>
+      </div>
+      <div id="caMsg" style="font-size:13px;font-weight:700;margin-top:10px;text-align:right;"></div>
+    </form>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+    const token = localStorage.getItem('synstar_admin_token');
+    if (!token) window.location.href = 'admin-login.html';
+    const editId = new URLSearchParams(location.search).get('id');
+
+    const MODULES = [
+      ['resumes', '📄 Resume Management'], ['jobs', '💼 Job Management'], ['enquiries', '💬 Enquiries'],
+      ['users', '👥 User Management'], ['news', '📰 News Management'], ['email_config', '✉ Email Configuration'],
+      ['company_reg', '🏢 Company Registration'], ['admin_mgmt', '🛡 Admin Management'], ['activity_logs', '📜 Activity Logs'],
+      ['reports', '📊 Reports'], ['newsletter', '📬 Newsletter']
+    ];
+    const grid = document.getElementById('permGrid');
+    grid.innerHTML = MODULES.map(([k, lbl]) => `
+      <div class="perm-item">
+        <strong style="font-size:13px;display:block;margin-bottom:6px;">${lbl}</strong>
+        <select class="ca-inp perm-sel" data-key="${k}" style="padding:7px;">
+          <option value="none">No access</option>
+          <option value="view">View only</option>
+          <option value="full">Full access</option>
+        </select>
+      </div>
+    `).join('');
+
+    function updateSummary() {
+      const enabled = Array.from(document.querySelectorAll('.perm-sel')).filter(s => s.value !== 'none').length;
+      document.getElementById('permSummary').textContent = `${enabled} of 11 modules enabled`;
+    }
+    function applyPreset(role) {
+      const subFull = new Set(['resumes', 'jobs', 'enquiries', 'users', 'company_reg', 'reports']);
+      const empView = new Set(['resumes', 'enquiries']);
+      document.querySelectorAll('.perm-sel').forEach(s => {
+        s.disabled = role === 'super_admin';
+        if (role === 'super_admin') s.value = 'full';
+        else if (role === 'sub_admin') s.value = subFull.has(s.dataset.key) ? 'full' : 'none';
+        else s.value = empView.has(s.dataset.key) ? 'view' : 'none';
+      });
+      updateSummary();
+    }
+    document.getElementById('caRole').addEventListener('change', e => applyPreset(e.target.value));
+    document.querySelectorAll('.perm-sel').forEach(s => s.addEventListener('change', updateSummary));
+    document.getElementById('selAllPerm').addEventListener('click', () => { document.querySelectorAll('.perm-sel').forEach(s => { if (!s.disabled) s.value = 'full'; }); updateSummary(); });
+    document.getElementById('clrAllPerm').addEventListener('click', () => { document.querySelectorAll('.perm-sel').forEach(s => { if (!s.disabled) s.value = 'none'; }); updateSummary(); });
+    applyPreset('sub_admin');
+
+    document.getElementById('genPassBtn').addEventListener('click', () => {
+      const p = 'Syn@' + Math.random().toString(36).slice(2, 6).toUpperCase() + Math.random().toString(36).slice(2, 6) + '!9';
+      document.getElementById('caPass').value = p;
+      document.getElementById('caConf').value = p;
+      navigator.clipboard?.writeText(p);
+      alert('Strong password generated & copied: ' + p);
+    });
+
+    if (editId) {
+      document.getElementById('caTitle').textContent = '✎ Edit Admin';
+      document.getElementById('caEmail').readOnly = true;
+      document.getElementById('caPassCard').style.display = 'none';
+      document.querySelector('button[type="submit"]').textContent = 'Save Changes';
+      fetch(`${API_BASE}/admin/admins`, { headers: { Authorization: `Bearer ${token}` } }).then(r => r.json()).then(d => {
+        const a = (d.items || []).find(x => x._id === editId);
+        if (!a) return;
+        document.getElementById('caName').value = a.name || '';
+        document.getElementById('caEmail').value = a.email || '';
+        document.getElementById('caMobile').value = a.phone || '';
+        document.getElementById('caRole').value = a.adminRole || 'sub_admin';
+        document.querySelectorAll('.perm-sel').forEach(s => { s.value = (a.permissions && a.permissions[s.dataset.key]) || 'none'; });
+        updateSummary();
+      });
+    }
+
+    document.getElementById('caForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('caMsg');
+      const permissions = {};
+      document.querySelectorAll('.perm-sel').forEach(s => { permissions[s.dataset.key] = s.value; });
+      if (!editId) {
+        if (document.getElementById('caPass').value !== document.getElementById('caConf').value) {
+          msg.style.color = '#dc2626'; msg.textContent = 'Passwords do not match'; return;
+        }
+      }
+      const res = await fetch(editId ? `${API_BASE}/admin/admins/${editId}` : `${API_BASE}/admin/admins`, {
+        method: editId ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          name: document.getElementById('caName').value.trim(),
+          email: document.getElementById('caEmail').value.trim(),
+          mobile: document.getElementById('caMobile').value.trim(),
+          adminRole: document.getElementById('caRole').value,
+          permissions,
+          password: document.getElementById('caPass').value,
+          mustChangePassword: document.getElementById('caMustChange').checked
+        })
+      });
+      const d = await res.json();
+      if (!res.ok) { msg.style.color = '#dc2626'; msg.textContent = d.error || 'Failed'; return; }
+      window.location.href = 'admin-dashboard.html';
+    });
+  </script>
+</body>
+</html>

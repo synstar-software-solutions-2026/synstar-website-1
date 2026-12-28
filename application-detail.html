@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application Details | Syn Star Admin</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('synstar_adm_theme') || 'slate';
+      document.documentElement.setAttribute('data-adm-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/admin-theme.css" />
+  <style>
+    .ad-wrap { max-width: 1120px; margin: 28px auto; padding: 0 16px 60px; }
+    .ad-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 20px; align-items: start; }
+    .ad-card { background: var(--adm-surface); border: 1px solid var(--adm-border); border-radius: 12px; padding: 22px; box-shadow: var(--adm-shadow); margin-bottom: 18px; }
+    .ad-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .ad-lbl { font-size: 11px; font-weight: 700; color: var(--adm-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .ad-val { font-size: 14px; font-weight: 700; color: var(--adm-heading); margin-top: 2px; }
+    .ad-sum-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--adm-border); font-size: 13.5px; }
+    .ad-sum-row:last-child { border-bottom: none; }
+    @media (max-width: 860px) { .ad-grid, .ad-kv { grid-template-columns: 1fr; } }
+  </style>
+  <meta name="robots" content="noindex, follow" />
+</head>
+<body>
+  <div class="ad-wrap">
+    <div style="margin-bottom:16px;">
+      <a href="admin-dashboard.html" class="adm-btn" style="text-decoration:none;padding:9px 16px;">← Back to Job Applications</a>
+    </div>
+
+    <div class="ad-grid">
+      <!-- Left Column -->
+      <div>
+        <div class="ad-card">
+          <div style="display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--adm-border);">
+            <div id="adInit" style="width:52px;height:52px;border-radius:12px;background:#e0e7ff;color:#4f46e5;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;">A</div>
+            <div>
+              <h2 id="adName" style="margin:0 0 4px;font-size:20px;">Loading...</h2>
+              <div id="adContact" style="font-size:13px;color:var(--adm-muted);"></div>
+              <span id="adRefBadge" style="display:inline-block;margin-top:6px;background:#e0e7ff;color:#4f46e5;font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:999px;">APP-000</span>
+            </div>
+          </div>
+          <div class="ad-kv">
+            <div><div class="ad-lbl">GENDER</div><div class="ad-val" id="adGender">Not specified</div></div>
+            <div><div class="ad-lbl">LOCATION</div><div class="ad-val" id="adLoc">Not specified</div></div>
+            <div><div class="ad-lbl">ADDRESS</div><div class="ad-val" id="adAddr">Not provided</div></div>
+            <div><div class="ad-lbl">PINCODE</div><div class="ad-val" id="adPin">Not provided</div></div>
+          </div>
+        </div>
+
+        <div class="ad-card">
+          <h3 style="margin:0 0 12px;font-size:16px;">💼 Job Information</h3>
+          <div class="ad-kv">
+            <div><div class="ad-lbl">JOB TITLE</div><div class="ad-val" id="adJobTitle" style="color:#4f46e5;">-</div></div>
+            <div><div class="ad-lbl">COMPANY</div><div class="ad-val" id="adCompany">-</div></div>
+            <div><div class="ad-lbl">JOB TYPE</div><div class="ad-val" id="adJobType">Full-Time</div></div>
+            <div><div class="ad-lbl">JOB LOCATION</div><div class="ad-val" id="adJobLoc">-</div></div>
+            <div><div class="ad-lbl">SALARY RANGE</div><div class="ad-val" id="adSalary">-</div></div>
+            <div><div class="ad-lbl">DEPARTMENT</div><div class="ad-val">N/A</div></div>
+          </div>
+        </div>
+
+        <div class="ad-card">
+          <h3 style="margin:0 0 10px;font-size:16px;">📄 Cover Letter</h3>
+          <p id="adCover" style="margin:0;line-height:1.6;color:var(--adm-text);">No cover letter provided.</p>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <div class="ad-card" style="text-align:center;">
+          <h3 style="margin:0 0 12px;font-size:15px;text-align:left;">Application Status</h3>
+          <span id="adStatusBadge" class="st-pending" style="display:inline-block;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:8px;">• Pending</span>
+          <div id="adAppliedDate" style="font-size:12px;color:var(--adm-muted);margin-bottom:14px;">-</div>
+          <select id="adStatusSel" class="adm-search" style="width:100%;padding:9px;margin-bottom:10px;">
+            <option>Pending</option><option>Reviewed</option><option>Shortlisted</option><option>Selected</option><option>Rejected</option>
+          </select>
+          <button type="button" id="adUpdateStatusBtn" class="adm-btn" style="width:100%;padding:10px;">✎ Update Status</button>
+        </div>
+
+        <div class="ad-card" style="text-align:center;">
+          <h3 style="margin:0 0 12px;font-size:15px;text-align:left;">📄 Resume</h3>
+          <div style="font-size:36px;margin-bottom:10px;">📕</div>
+          <div id="adResBtns" style="display:flex;gap:8px;justify-content:center;">No resume</div>
+        </div>
+
+        <div class="ad-card">
+          <h3 style="margin:0 0 12px;font-size:15px;">⚡ Quick Actions</h3>
+          <div style="display:grid;gap:8px;">
+            <a id="adEmailLink" href="#" class="adm-btn" style="text-decoration:none;text-align:center;padding:9px;">✉ Send Email</a>
+            <a id="adCallLink" href="#" class="adm-btn" style="text-decoration:none;text-align:center;padding:9px;background:#0d9488;">📞 Call Candidate</a>
+            <button type="button" id="adDeleteBtn" class="adm-btn adm-btn-danger" style="padding:9px;">🗑 Delete Application</button>
+          </div>
+        </div>
+
+        <div class="ad-card">
+          <h3 style="margin:0 0 10px;font-size:15px;">📋 Application Summary</h3>
+          <div class="ad-sum-row"><span style="color:var(--adm-muted);">Reference</span><strong id="sumRef">-</strong></div>
+          <div class="ad-sum-row"><span style="color:var(--adm-muted);">Job ID</span><strong id="sumJobId">-</strong></div>
+          <div class="ad-sum-row"><span style="color:var(--adm-muted);">Applied</span><strong id="sumApplied">-</strong></div>
+          <div class="ad-sum-row"><span style="color:var(--adm-muted);">Last Updated</span><strong id="sumUpd">-</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+    const token = localStorage.getItem('synstar_admin_token');
+    if (!token) window.location.href = 'admin-login.html';
+    const appId = new URLSearchParams(location.search).get('id');
+
+    async function loadAppDetail() {
+      const res = await fetch(`${API_BASE}/admin/applications`, { headers: { Authorization: `Bearer ${token}` } });
+      if (!res.ok) return;
+      const d = await res.json();
+      const a = (d.items || []).find(x => x._id === appId);
+      if (!a) return;
+
+      const per = a.profile?.personal || {};
+      const name = a.userId?.name || `${per.firstName || ''} ${per.lastName || ''}`.trim() || 'Candidate';
+      const email = a.userId?.email || per.email || '-';
+      const phone = a.userId?.phone || per.phone || '-';
+
+      document.getElementById('adInit').textContent = name[0].toUpperCase();
+      document.getElementById('adName').textContent = name;
+      document.getElementById('adContact').textContent = `✉ ${email}   📞 ${phone}`;
+      const ref = 'APP-' + a._id.slice(-6).toUpperCase();
+      document.getElementById('adRefBadge').textContent = ref;
+      document.getElementById('adGender').textContent = per.gender || 'Not specified';
+      document.getElementById('adLoc').textContent = per.city || 'Not specified';
+      document.getElementById('adAddr').textContent = per.address || 'Not provided';
+      document.getElementById('adPin').textContent = per.pinCode || 'Not provided';
+
+      document.getElementById('adJobTitle').textContent = a.jobTitle || '-';
+      document.getElementById('adCompany').textContent = a.company || 'Syn Star';
+      document.getElementById('adJobType').textContent = a.jobId?.jobType || 'Full-Time';
+      document.getElementById('adJobLoc').textContent = a.jobId?.location || 'Remote';
+      document.getElementById('adSalary').textContent = a.jobId?.salary || 'Negotiable';
+      document.getElementById('adCover').textContent = a.coverLetter || 'No cover letter provided.';
+      document.getElementById('adStatusBadge').textContent = '• ' + (a.status || 'Pending');
+      document.getElementById('adStatusSel').value = a.status || 'Pending';
+      document.getElementById('adAppliedDate').textContent = 'Applied on ' + new Date(a.createdAt).toLocaleString();
+
+      document.getElementById('adEmailLink').href = `mailto:${email}`;
+      document.getElementById('adCallLink').href = `tel:${phone}`;
+      document.getElementById('sumRef').textContent = ref;
+      document.getElementById('sumJobId').textContent = '#' + String(a.jobId || '').slice(-4);
+      document.getElementById('sumApplied').textContent = new Date(a.createdAt).toLocaleDateString();
+      document.getElementById('sumUpd').textContent = new Date(a.updatedAt || a.createdAt).toLocaleDateString();
+
+      if (a.profile?.resume?.fileName) {
+        document.getElementById('adResBtns').innerHTML = `
+          <button type="button" class="adm-btn" style="padding:8px 14px;" onclick="viewRes('${a.profile._id}')">👁 View</button>
+          <button type="button" class="adm-btn" style="padding:8px 14px;" onclick="dlRes('${a.profile._id}')">⬇ Download</button>
+        `;
+      }
+    }
+
+    window.viewRes = async (pid) => {
+      const r = await fetch(`${API_BASE}/admin/candidates/${pid}/resume`, { headers: { Authorization: `Bearer ${token}` } });
+      const d = await r.json();
+      if (d.dataUrl) { const w = window.open('', '_blank'); w.document.write(`<iframe src="${d.dataUrl}" style="width:100%;height:100vh;border:none;"></iframe>`); }
+    };
+    window.dlRes = async (pid) => {
+      const r = await fetch(`${API_BASE}/admin/candidates/${pid}/resume`, { headers: { Authorization: `Bearer ${token}` } });
+      const d = await r.json();
+      if (d.dataUrl) { const a = document.createElement('a'); a.href = d.dataUrl; a.download = d.fileName || 'resume.pdf'; a.click(); }
+    };
+
+    document.getElementById('adUpdateStatusBtn').addEventListener('click', async () => {
+      const status = document.getElementById('adStatusSel').value;
+      const r = await fetch(`${API_BASE}/admin/applications/${appId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ status })
+      });
+      if (r.ok) document.getElementById('adStatusBadge').textContent = '• ' + status;
+    });
+
+    document.getElementById('adDeleteBtn').addEventListener('click', async () => {
+      if (!confirm('Delete this application?')) return;
+      await fetch(`${API_BASE}/admin/applications/${appId}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+      window.location.href = 'admin-dashboard.html';
+    });
+
+    loadAppDetail();
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYN STAR — Staffing &amp; Software Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="intro.css" />
+</head>
+<body>
+  <!-- Custom Cursor -->
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <div class="cursor-dot"></div>
+  </div>
+
+  <!-- Main Intro Viewport -->
+  <main class="intro-stage" id="introStage">
+    <!-- Faint Grid & Crosshairs -->
+    <div class="blueprint-grid" aria-hidden="true"></div>
+    <div class="crosshair ch-tl" aria-hidden="true">+</div>
+    <div class="crosshair ch-tr" aria-hidden="true">+</div>
+    <div class="crosshair ch-bl" aria-hidden="true">+</div>
+    <div class="crosshair ch-br" aria-hidden="true">+</div>
+
+    <!-- Inner 1px Frame + Red Corner Brackets -->
+    <div class="viewport-frame" aria-hidden="true">
+      <span class="bracket b-tl"></span>
+      <span class="bracket b-tr"></span>
+      <span class="bracket b-bl"></span>
+      <span class="bracket b-br"></span>
+    </div>
+
+    <!-- Top Bar -->
+    <header class="intro-topbar">
+      <div class="brand-mark">
+        <span class="brand-square"></span>
+        <span class="brand-name">SYN STAR</span>
+      </div>
+      <div class="sheet-meta">
+        <span class="accent-red">30/1, FIVE FURLONG ROAD</span> — MADUVANKARAI, GUINDY — CHENNAI 600032, TAMIL NADU, INDIA
+      </div>
+      <button type="button" class="skip-btn" id="skipBtn">SKIP INTRO</button>
+    </header>
+
+    <!-- 3D Canvas Container -->
+    <div class="canvas-wrap" id="canvasWrap"></div>
+
+    <!-- Bottom HUD -->
+    <footer class="intro-hud">
+      <!-- Loading Stage Indicator (0-99%) -->
+      <div class="stage-readout" id="stageReadout">
+        <span class="stage-num" id="stageNum">01/05</span>
+        <span class="stage-label" id="stageLabel">SITE &amp; DATUM</span>
+      </div>
+
+      <!-- Final Brand Reveal (100%) -->
+      <div class="final-brand" id="finalBrand">
+        <h1 class="final-logo">SYN <span class="xx-red">STAR</span></h1>
+        <p class="final-tagline">Welcome to Syn Star — Building Careers &amp; Futures.</p>
+      </div>
+
+      <!-- Right Counter & CTA -->
+      <div class="right-hud">
+        <div class="pct-counter" id="pctCounter">
+          <span id="pctValue">0</span><sup>%</sup>
+        </div>
+        <div class="cta-wrap" id="ctaWrap">
+          <button type="button" class="step-btn" id="stepBtn">
+            <span>STEP INSIDE</span>
+            <span class="arrow">→</span>
+          </button>
+          <div class="cta-caption">SCROLL / ENTER → TO CLOSE THE DOOR</div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bottom Progress Line -->
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="intro.js"></script>
+</body>
+</html>

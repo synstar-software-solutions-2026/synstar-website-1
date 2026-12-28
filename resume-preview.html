@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Resume &amp; Job Matches | Syn Star Staffing</title>
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    @page { size: A4; margin: 14mm; }
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .no-print, .ud-bg-video-wrap, .dash-topbar { display: none !important; }
+      body.ud-body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+      main { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      .resume-sheet { box-shadow: none !important; border: none !important; margin: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+    }
+    .resume-sheet {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 36px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+      color: #0f172a;
+    }
+    .resume-sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4f46e5;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin: 22px 0 12px;
+    }
+    .job-match-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+  </style>
+  <meta name="robots" content="noindex, follow" />
+</head>
+<body class="ud-body">
+  <div class="ud-bg-video-wrap no-print" aria-hidden="true">
+    <video autoplay muted loop playsinline>
+      <source src="videos/dashboard-bg.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <header class="dash-topbar no-print">
+    <div class="container dash-topbar-inner">
+      <a href="index.html" style="display:flex;align-items:center;gap:12px;color:#fff;">
+        <img src="images/synstar-footer-logo.jpg" alt="SYN STAR" style="height:34px;mix-blend-mode:screen;" />
+      </a>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="user-dashboard.html" class="ds-btn ds-btn-ghost" style="color:#fff;">← Edit Profile</a>
+        <a href="account-settings.html" class="ds-btn ds-btn-ghost" style="color:#fff;">⚙ Settings</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width:960px;margin:28px auto;padding:0 16px 60px;">
+    <!-- Welcome Banner -->
+    <div class="ud-glass-panel no-print" style="padding:24px;margin-bottom:24px;">
+      <h1 id="welcomeHeading" style="font-size:24px;font-weight:800;color:#0f172a;margin-bottom:4px;">Welcome!</h1>
+      <p style="font-size:14px;color:#475569;">Your profile is saved in the database. Review all your details and matched jobs below.</p>
+    </div>
+
+    <!-- Auto-Generated Resume Sheet -->
+    <section class="resume-sheet" id="resumeSheet">
+      <div style="text-align:center;margin-bottom:16px;">
+        <h2 id="rName" style="font-size:30px;font-weight:800;color:#0f172a;margin:0;">Candidate Name</h2>
+        <div id="rHeadline" style="font-size:16px;font-weight:600;color:#6366f1;margin-top:4px;"></div>
+        <p id="rContact" style="font-size:13px;color:#334155;margin-top:8px;line-height:1.6;"></p>
+      </div>
+
+      <div id="secObjective" style="display:none;">
+        <div class="resume-sec-title">OBJECTIVE</div>
+        <p id="rObjective" style="font-size:13.5px;color:#1e293b;line-height:1.6;margin:0;"></p>
+      </div>
+
+      <div class="resume-sec-title">EDUCATION</div>
+      <div id="rEducation" style="display:grid;gap:10px;"></div>
+
+      <div class="resume-sec-title">TECHNICAL SKILLS</div>
+      <div id="rSkills" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+
+      <div class="resume-sec-title">EXPERIENCE</div>
+      <div id="rExperience" style="display:grid;gap:10px;"></div>
+
+      <div id="secProjects" style="display:none;">
+        <div class="resume-sec-title">PROJECTS</div>
+        <div id="rProjects" style="display:grid;gap:10px;"></div>
+      </div>
+
+      <div id="secCerts" style="display:none;">
+        <div class="resume-sec-title">CERTIFICATIONS &amp; ACHIEVEMENTS</div>
+        <ul id="rCerts" style="margin:0;padding-left:20px;font-size:13.5px;color:#1e293b;line-height:1.7;"></ul>
+      </div>
+    </section>
+
+    <!-- Recommended Jobs & My Applications -->
+    <section class="ud-glass-panel no-print" style="padding:24px;margin-top:24px;">
+      <h2 style="font-size:20px;font-weight:800;color:#0f172a;margin-bottom:6px;">Recommended Jobs &amp; My Applications</h2>
+      <p style="font-size:13px;color:#475569;margin-bottom:16px;">Jobs analyzed and matched based on your saved skills and profile.</p>
+      <div id="matchedJobsList" style="display:grid;gap:12px;"></div>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+    const token = localStorage.getItem('synstar_token');
+    if (!token) window.location.href = 'login.html';
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    async function initPage() {
+      let userSkills = [];
+      let p = null;
+      try {
+        const res = await fetch(`${API_BASE}/profile/me`, { headers: { Authorization: `Bearer ${token}` } });
+        if (res.ok) {
+          const data = await res.json();
+          p = data.profile || data;
+        }
+      } catch (e) { console.error(e); }
+
+      try {
+        const cached = JSON.parse(localStorage.getItem('synstar_latest_profile') || 'null');
+        if (cached) {
+          if (!p || !p.personal || !p.personal.firstName) {
+            p = cached;
+          } else {
+            p.personal = Object.assign({}, cached.personal || {}, p.personal || {});
+            if (!p.projects || !p.projects.length) p.projects = cached.projects || [];
+            if (!p.certifications || !p.certifications.length) p.certifications = cached.certifications || [];
+          }
+        }
+      } catch (e) {}
+
+      if (p) {
+        try {
+          const pers = p.personal || {};
+          const fullName = `${pers.firstName || ''} ${pers.lastName || ''}`.trim() || 'Candidate';
+          document.getElementById('welcomeHeading').textContent = `Welcome, ${fullName}!`;
+          document.getElementById('rName').textContent = fullName;
+          document.getElementById('rHeadline').textContent = pers.headline || '';
+          const contactParts = [pers.phone, pers.email, pers.city].filter(Boolean).map(esc);
+          if (pers.github) contactParts.push(`GitHub: <a href="${esc(pers.github)}" target="_blank" style="color:#2563eb;">${esc(pers.github)}</a>`);
+          if (pers.linkedin) contactParts.push(`LinkedIn: <a href="${esc(pers.linkedin)}" target="_blank" style="color:#2563eb;">${esc(pers.linkedin)}</a>`);
+          if (pers.portfolio) contactParts.push(`Portfolio: <a href="${esc(pers.portfolio)}" target="_blank" style="color:#2563eb;">${esc(pers.portfolio)}</a>`);
+          document.getElementById('rContact').innerHTML = contactParts.join(' &bull; ') || 'Contact details not set';
+
+          if (pers.objective) {
+            document.getElementById('secObjective').style.display = 'block';
+            document.getElementById('rObjective').textContent = pers.objective;
+          }
+
+          const projs = Array.isArray(p.projects) ? p.projects : [];
+          if (projs.length) {
+            document.getElementById('secProjects').style.display = 'block';
+            document.getElementById('rProjects').innerHTML = projs.map(pr => `
+              <div>
+                <strong style="font-size:14.5px;">${esc(pr.title)}</strong>
+                ${pr.techStack ? `<div style="font-size:12.5px;font-style:italic;color:#475569;">${esc(pr.techStack)}</div>` : ''}
+                ${pr.description ? `<div style="font-size:13.5px;color:#1e293b;margin-top:2px;">• ${esc(pr.description)}</div>` : ''}
+              </div>`).join('');
+          }
+
+          const certs = Array.isArray(p.certifications) ? p.certifications : [];
+          if (certs.length) {
+            document.getElementById('secCerts').style.display = 'block';
+            document.getElementById('rCerts').innerHTML = certs.map(c => `<li>${esc(c)}</li>`).join('');
+          }
+
+          userSkills = Array.isArray(p.skills) ? p.skills : [];
+          document.getElementById('rSkills').innerHTML = userSkills.length
+            ? userSkills.map(s => `<span style="background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 12px;border-radius:6px;font-size:13px;font-weight:600;">${esc(s)}</span>`).join('')
+            : '<span style="color:#64748b;font-size:13px;">No skills added yet.</span>';
+
+          const exp = Array.isArray(p.experience) ? p.experience : [];
+          document.getElementById('rExperience').innerHTML = p.isFresher
+            ? '<p style="font-size:13.5px;color:#475569;">Fresher — Ready to launch career</p>'
+            : (exp.length ? exp.map(e => {
+              const role = e.jobTitle || e.jobRole || 'Role';
+              const loc = e.location || e.companyLocation || '';
+              const curr = e.isCurrent || e.currentlyWorking;
+              return `
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+                  <strong style="font-size:14.5px;color:#0f172a;">${esc(role)}</strong>
+                  <span style="font-size:12.5px;font-style:italic;color:#64748b;">${esc(e.startMonth || '')} ${esc(e.startYear || '')} – ${curr ? 'Present' : `${esc(e.endMonth || '')} ${esc(e.endYear || '')}`}</span>
+                </div>
+                <div style="font-size:13.5px;font-style:italic;color:#475569;">${esc(e.company || '')}${loc ? ', ' + esc(loc) : ''}</div>
+              </div>`;
+            }).join('') : '<p style="color:#64748b;font-size:13px;">No experience added yet.</p>');
+
+          const edu = Array.isArray(p.education) ? p.education : [];
+          document.getElementById('rEducation').innerHTML = edu.length
+            ? edu.map(ed => {
+              const subj = ed.specialisation || ed.subject || '';
+              const yr = ed.yearOfCompletion || ed.year || '';
+              return `
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+                  <strong style="font-size:14.5px;color:#0f172a;">${esc(ed.degree || 'Degree')}${subj ? ' (' + esc(subj) + ')' : ''}</strong>
+                  <span style="font-size:12.5px;font-style:italic;color:#64748b;">${esc(yr)}</span>
+                </div>
+                <div style="font-size:13.5px;font-style:italic;color:#475569;">${esc(ed.institution || '')}${ed.location ? ', ' + esc(ed.location) : ''}</div>
+                ${ed.grade ? `<div style="font-size:13px;color:#334155;">CGPA / Grade: ${esc(ed.grade)}</div>` : ''}
+              </div>`;
+            }).join('')
+            : '<p style="color:#64748b;font-size:13px;">No education added yet.</p>';
+        } catch (e) { console.error(e); }
+      }
+
+      // Load Jobs & Applications
+      try {
+        const [jobsRes, appsRes] = await Promise.all([
+          fetch(`${API_BASE}/jobs`),
+          fetch(`${API_BASE}/applications/me`, { headers: { Authorization: `Bearer ${token}` } })
+        ]);
+        const jobs = jobsRes.ok ? await jobsRes.json() : [];
+        const apps = appsRes.ok ? await appsRes.json() : [];
+        const appliedMap = new Map(apps.map(a => [String(a.jobId), a.status || 'Applied']));
+
+        const listEl = document.getElementById('matchedJobsList');
+        if (!jobs.length) {
+          listEl.innerHTML = '<p style="color:#64748b;font-size:14px;">No open jobs right now. Check back soon!</p>';
+          return;
+        }
+        listEl.innerHTML = jobs.map(j => {
+          const reqSkills = Array.isArray(j.skills) ? j.skills : [];
+          const matches = reqSkills.filter(rs => userSkills.some(us => us.toLowerCase() === rs.toLowerCase())).length;
+          const pct = reqSkills.length ? Math.round((matches / reqSkills.length) * 100) : (userSkills.length ? 75 : 40);
+          const status = appliedMap.get(String(j._id));
+          return `
+            <div class="job-match-card">
+              <div>
+                <strong style="font-size:16px;color:#0f172a;">${esc(j.title)}</strong>
+                <div style="font-size:13px;color:#475569;margin-top:2px;">${esc(j.company || 'Syn Star Client')} • ${esc(j.location || 'Remote')}</div>
+                <div style="font-size:12px;font-weight:700;color:#4f46e5;margin-top:6px;">Skill Match: ${pct}%</div>
+              </div>
+              <div>
+                ${status
+                  ? `<span style="background:#dcfce7;color:#15803d;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:700;">Status: ${esc(status)}</span>`
+                  : `<button type="button" class="reg-submit-btn apply-job-btn" data-id="${esc(j._id)}" style="padding:9px 18px;font-size:13px;">Apply Now</button>`
+                }
+              </div>
+            </div>`;
+        }).join('');
+
+        listEl.querySelectorAll('.apply-job-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const jobId = btn.dataset.id;
+            const r = await fetch(`${API_BASE}/applications`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+              body: JSON.stringify({ jobId })
+            });
+            if (r.ok) initPage();
+          });
+        });
+      } catch (e) { console.error(e); }
+    }
+    initPage();
+  </script>
+</body>
+</html>

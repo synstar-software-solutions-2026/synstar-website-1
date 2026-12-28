@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Details | Syn Star Staffing</title>
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .jd-wrap { max-width: 1100px; margin: 32px auto; padding: 0 16px 60px; }
+    .jd-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 22px; align-items: start; margin-top: 22px; }
+    .jd-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; box-shadow: 0 8px 24px rgba(15,23,42,0.05); margin-bottom: 18px; }
+    .jd-sum-card { background: #f0f6ff; border: 1px solid #dbeafe; border-radius: 14px; padding: 24px; }
+    .jd-sum-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #dbeafe; }
+    .jd-sum-row:last-child { border-bottom: none; }
+    .jd-sum-ico { width: 36px; height: 36px; border-radius: 10px; background: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 2px 6px rgba(15,23,42,0.05); }
+    @media (max-width: 820px) { .jd-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body style="background:#f8fafc;min-height:100vh;">
+  <div class="top-bar" style="background:#0b162c;color:#e2e8f0;padding:8px 0;font-size:13px;">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;">
+        <span>🕒 Mon - Fri, 9:30 AM to 6:30 PM</span>
+        <a href="mailto:info@synstarstaffing.com" style="color:#e2e8f0;text-decoration:none;">✉ info@synstarstaffing.com</a>
+        <a href="tel:+919150881630" style="color:#e2e8f0;text-decoration:none;">📞 +91 9150881630</a>
+      </div>
+      <div style="font-size:12px;font-weight:700;">FOLLOW US: in &nbsp; 📷</div>
+    </div>
+  </div>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand"><img src="images/synstar-logo.jpg" alt="Syn Star" class="brand-img" /></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html" class="active">← All Jobs</a>
+        <a href="user-dashboard.html" class="btn-pill" style="padding:8px 16px;font-size:13px;">My Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="jd-wrap">
+    <!-- Top Job Header Card -->
+    <div class="jd-card">
+      <div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+        <div id="jdLogo" style="width:54px;height:54px;border-radius:12px;background:#2563eb;color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">S</div>
+        <div style="flex:1;">
+          <h1 id="jdTitle" style="margin:0 0 6px;font-size:24px;font-weight:800;color:#0f172a;">Loading...</h1>
+          <div id="jdSub" style="font-size:14px;color:#64748b;margin-bottom:12px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span id="jdTypePill" style="background:#dcfce7;color:#15803d;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;">Full-Time</span>
+            <span id="jdModePill" style="background:#ccfbf1;color:#0f766e;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;">On-Site</span>
+            <span id="jdExpPill" style="background:#f1f5f9;color:#334155;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;">0-1</span>
+            <span id="jdDatePill" style="background:#f1f5f9;color:#475569;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;">📅 Posted recently</span>
+          </div>
+        </div>
+      </div>
+      <hr style="border:none;border-top:1px solid #e2e8f0;margin:18px 0;" />
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;">SALARY</div>
+          <div id="jdSalaryTop" style="font-size:20px;font-weight:800;color:#0f172a;">Negotiable</div>
+        </div>
+        <button type="button" id="jdApplyBtn" class="reg-submit-btn" style="padding:12px 26px;font-size:14.5px;">Apply Now ↗</button>
+      </div>
+    </div>
+
+    <div class="jd-grid">
+      <div>
+        <div class="jd-card">
+          <h3 style="margin:0 0 10px;font-size:18px;color:#0f172a;">Job Description</h3>
+          <p id="jdDesc" style="margin:0;color:#334155;line-height:1.7;white-space:pre-line;">-</p>
+        </div>
+        <div class="jd-card" id="jdRespCard" style="display:none;">
+          <h3 style="margin:0 0 10px;font-size:18px;color:#0f172a;">Responsibilities</h3>
+          <ul id="jdResp" style="margin:0;padding-left:20px;color:#334155;line-height:1.7;"></ul>
+        </div>
+        <div class="jd-card" id="jdReqCard" style="display:none;">
+          <h3 style="margin:0 0 10px;font-size:18px;color:#0f172a;">Requirements</h3>
+          <ul id="jdReq" style="margin:0;padding-left:20px;color:#334155;line-height:1.7;"></ul>
+        </div>
+        <div class="jd-card" id="jdSkillsCard" style="display:none;">
+          <h3 style="margin:0 0 10px;font-size:18px;color:#0f172a;">Required Skills</h3>
+          <div id="jdSkills" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+
+        <!-- Apply for this Position Form -->
+        <div class="jd-card" id="applyFormCard">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+            <span style="width:40px;height:40px;border-radius:10px;background:#1e3a8a;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:18px;">📄</span>
+            <div>
+              <h3 style="margin:0;font-size:19px;font-weight:800;color:#0f172a;">Apply for this Position</h3>
+              <div style="font-size:12.5px;color:#64748b;">Complete the form below — we'll review and get back to you within 2 business days.</div>
+            </div>
+          </div>
+          <div id="autoFillNote" style="display:none;font-size:12.5px;font-weight:700;color:#15803d;margin-bottom:14px;">✓ Your profile details have been auto-filled</div>
+
+          <form id="jobApplyForm" style="display:grid;gap:14px;margin-top:14px;">
+            <div style="font-size:11.5px;font-weight:800;color:#64748b;letter-spacing:0.06em;">PERSONAL INFORMATION</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <input type="text" id="apName" placeholder="Full Name *" required style="padding:11px 14px;border-radius:8px;border:1.5px solid #cbd5e1;" />
+              <input type="email" id="apEmail" placeholder="Email Address *" required style="padding:11px 14px;border-radius:8px;border:1.5px solid #cbd5e1;" />
+              <input type="tel" id="apPhone" placeholder="Phone Number *" required style="padding:11px 14px;border-radius:8px;border:1.5px solid #cbd5e1;" />
+              <input type="text" id="apLocation" placeholder="Current Location (City, State)" style="padding:11px 14px;border-radius:8px;border:1.5px solid #cbd5e1;" />
+            </div>
+
+            <div style="font-size:11.5px;font-weight:800;color:#64748b;letter-spacing:0.06em;margin-top:6px;">PROFESSIONAL DETAILS</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+              <input type="text" id="apExp" placeholder="Years of Experience * (or 'Fresher')" required style="padding:11px 14px;border-radius:8px;border:1.5px solid #cbd5e1;" />
+              <select id="apMode" style="padding:11px 14px;border-radius:8px;border:1.5px solid #cbd5e1;">
+                <option value="">Preferred Work Mode</option>
+                <option>On-Site</option>
+                <option>Remote</option>
+                <option>Hybrid</option>
+              </select>
+              <input type="text" id="apNotice" placeholder="Notice Period (e.g. 30 days / Immediate)" style="padding:11px 14px;border-radius:8px;border:1.5px solid #cbd5e1;" />
+              <input type="text" id="apCurrCtc" placeholder="Current CTC (e.g. ₹4 LPA)" style="padding:11px 14px;border-radius:8px;border:1.5px solid #cbd5e1;" />
+              <input type="text" id="apExpCtc" placeholder="Expected CTC * (e.g. ₹8 LPA)" required style="padding:11px 14px;border-radius:8px;border:1.5px solid #cbd5e1;" />
+              <input type="url" id="apLinkedin" placeholder="LinkedIn Profile URL" style="padding:11px 14px;border-radius:8px;border:1.5px solid #cbd5e1;" />
+            </div>
+
+            <div style="font-size:11.5px;font-weight:800;color:#64748b;letter-spacing:0.06em;margin-top:6px;">COVER LETTER</div>
+            <textarea id="apCover" rows="3" placeholder="Why should we hire you? (optional)" style="width:100%;padding:11px 14px;border-radius:8px;border:1.5px solid #cbd5e1;font-family:inherit;"></textarea>
+
+            <div style="font-size:11.5px;font-weight:800;color:#64748b;letter-spacing:0.06em;margin-top:6px;">RESUME UPLOAD</div>
+            <label style="border:2px dashed #cbd5e1;border-radius:12px;padding:22px;text-align:center;cursor:pointer;display:block;">
+              <input type="file" id="apResume" accept=".pdf,.doc,.docx" hidden onchange="document.getElementById('apResLbl').textContent = this.files[0] ? '✓ ' + this.files[0].name : 'Click to upload your Resume / CV'" />
+              <strong id="apResLbl" style="color:#0f172a;">Click to upload your Resume / CV</strong>
+              <div style="font-size:12px;color:#64748b;margin-top:4px;">PDF, DOC, DOCX • Max 5MB</div>
+            </label>
+
+            <button type="submit" class="reg-submit-btn" style="padding:14px 28px;font-size:15px;justify-self:start;">Submit Application ↗</button>
+            <div id="apMsg" style="font-size:13.5px;font-weight:700;"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right Column: Job Summary -->
+      <aside class="jd-sum-card">
+        <h3 style="margin:0 0 14px;font-size:20px;font-weight:800;color:#0f172a;">Job Summary</h3>
+        <div class="jd-sum-row"><span class="jd-sum-ico">💼</span><div><div style="font-size:11px;font-weight:700;color:#64748b;">JOB TITLE</div><strong id="sumTitle">-</strong></div></div>
+        <div class="jd-sum-row"><span class="jd-sum-ico">📍</span><div><div style="font-size:11px;font-weight:700;color:#64748b;">LOCATION</div><strong id="sumLoc">-</strong></div></div>
+        <div class="jd-sum-row"><span class="jd-sum-ico">📅</span><div><div style="font-size:11px;font-weight:700;color:#64748b;">JOB TYPE</div><strong id="sumType">-</strong></div></div>
+        <div class="jd-sum-row"><span class="jd-sum-ico">🕒</span><div><div style="font-size:11px;font-weight:700;color:#64748b;">EXPERIENCE</div><strong id="sumExp">-</strong></div></div>
+        <div class="jd-sum-row"><span class="jd-sum-ico">₹</span><div><div style="font-size:11px;font-weight:700;color:#64748b;">SALARY</div><strong id="sumSal">-</strong></div></div>
+        <div class="jd-sum-row"><span class="jd-sum-ico">💻</span><div><div style="font-size:11px;font-weight:700;color:#64748b;">WORK MODE</div><strong id="sumMode">-</strong></div></div>
+        <div class="jd-sum-row"><span class="jd-sum-ico">👥</span><div><div style="font-size:11px;font-weight:700;color:#64748b;">VACANCIES</div><strong id="sumVac">-</strong></div></div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+    const token = localStorage.getItem('synstar_token');
+    const jobId = new URLSearchParams(location.search).get('id');
+
+    async function loadJobDetail() {
+      const res = await fetch(`${API_BASE}/jobs`);
+      const jobs = res.ok ? await res.json() : [];
+      const j = jobs.find(x => x._id === jobId);
+      if (!j) return;
+      document.title = `${j.title} | Syn Star Staffing`;
+      document.getElementById('jdLogo').textContent = (j.company || j.title || 'S')[0].toUpperCase();
+      document.getElementById('jdTitle').textContent = j.title;
+      document.getElementById('jdSub').textContent = `📍 ${j.company || 'Syn Star'} • ${j.location || 'Remote'}`;
+      document.getElementById('jdTypePill').textContent = j.jobType || 'Full-Time';
+      document.getElementById('jdModePill').textContent = j.workMode || 'On-Site';
+      document.getElementById('jdExpPill').textContent = j.experience || '0-1 yrs';
+      document.getElementById('jdDatePill').textContent = '📅 Posted ' + (j.createdAt ? new Date(j.createdAt).toLocaleDateString() : 'recently');
+      document.getElementById('jdSalaryTop').textContent = j.salary || 'Negotiable';
+      document.getElementById('jdDesc').textContent = j.description || 'No description provided.';
+
+      if (Array.isArray(j.responsibilities) && j.responsibilities.length) {
+        document.getElementById('jdRespCard').style.display = 'block';
+        document.getElementById('jdResp').innerHTML = j.responsibilities.map(r => `<li>${r}</li>`).join('');
+      }
+      if (Array.isArray(j.requirements) && j.requirements.length) {
+        document.getElementById('jdReqCard').style.display = 'block';
+        document.getElementById('jdReq').innerHTML = j.requirements.map(r => `<li>${r}</li>`).join('');
+      }
+
+      if (Array.isArray(j.skills) && j.skills.length) {
+        document.getElementById('jdSkillsCard').style.display = 'block';
+        document.getElementById('jdSkills').innerHTML = j.skills.map(s => `<span style="background:#f1f5f9;border:1px solid #cbd5e1;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;">${s}</span>`).join('');
+      }
+
+      document.getElementById('sumTitle').textContent = j.title;
+      document.getElementById('sumLoc').textContent = j.location || 'Remote';
+      document.getElementById('sumType').textContent = j.jobType || 'Full-Time';
+      document.getElementById('sumExp').textContent = j.experience || '0-1 yrs';
+      document.getElementById('sumSal').textContent = j.salary || 'Negotiable';
+      document.getElementById('sumMode').textContent = j.workMode || 'On-Site';
+      document.getElementById('sumVac').textContent = j.vacancies || '1';
+    }
+    loadJobDetail();
+
+    document.getElementById('jdApplyBtn').addEventListener('click', () => {
+      document.getElementById('applyFormCard').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // Auto-fill from logged-in user's profile
+    if (token) {
+      fetch(`${API_BASE}/profile/me`, { headers: { Authorization: `Bearer ${token}` } })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          const p = d?.profile || d;
+          if (!p?.personal) return;
+          document.getElementById('apName').value = `${p.personal.firstName || ''} ${p.personal.lastName || ''}`.trim();
+          document.getElementById('apEmail').value = p.personal.email || '';
+          document.getElementById('apPhone').value = p.personal.phone || '';
+          document.getElementById('apLocation').value = p.personal.city || '';
+          document.getElementById('apLinkedin').value = p.personal.linkedin || '';
+          document.getElementById('autoFillNote').style.display = 'block';
+        }).catch(() => {});
+    }
+
+    document.getElementById('jobApplyForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!token) { window.location.href = 'login.html'; return; }
+      const msg = document.getElementById('apMsg');
+      const r = await fetch(`${API_BASE}/applications`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          jobId,
+          jobTitle: document.getElementById('jdTitle').textContent.trim(),
+          company: (document.getElementById('jdSub').textContent.split('•')[0] || '').replace('📍', '').trim() || 'Syn Star',
+          coverLetter: document.getElementById('apCover').value.trim()
+        })
+      });
+      if (r.ok) {
+        msg.style.color = '#16a34a';
+        msg.textContent = '✓ Application submitted successfully!';
+        const btn = document.getElementById('jdApplyBtn');
+        btn.textContent = '✓ Applied';
+        btn.disabled = true;
+      } else {
+        const err = await r.json().catch(() => ({}));
+        msg.style.color = '#dc2626';
+        msg.textContent = err.message || err.error || 'Failed to submit application.';
+      }
+    });
+  </script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

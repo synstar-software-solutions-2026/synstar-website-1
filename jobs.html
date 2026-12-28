@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latest IT &amp; Corporate Jobs in Chennai | Syn Star</title>
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Soft Sage-to-Cream Editorial Theme + Typography for Jobs Page */
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    body {
+      background: #f8f6ef !important;
+      color: #18181b !important;
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+    }
+    .jobs-hero h1, .page-hero h1, .hero-section h1, h1, h2 {
+      font-family: 'Cinzel', Georgia, serif !important;
+      color: #18181b !important;
+    }
+    h1 em, h2 em, h1 i, h2 i {
+      font-family: 'Dancing Script', cursive !important;
+      font-style: normal !important;
+    }
+    .jobs-hero, .page-hero, .hero-section, .hero {
+      background: linear-gradient(180deg, #eef3d8 0%, #f8f6ef 100%) !important;
+      color: #18181b !important;
+      text-align: center !important;
+    }
+    .jobs-hero h1, .page-hero h1, .hero-section h1 {
+      color: #18181b !important;
+    }
+    .jobs-hero p, .page-hero p, .hero-section p {
+      color: #52525b !important;
+    }
+    .btn-primary, .apply-btn, .search-btn {
+      background: #d9f96e !important;
+      color: #18181b !important;
+      border: none !important;
+      border-radius: 999px !important;
+      font-weight: 700 !important;
+    }
+  </style>
+  <script>
+    if (!localStorage.getItem('synstar_token')) {
+      localStorage.setItem('synstar_redirect', 'jobs.html');
+      window.location.replace('login.html');
+    }
+  </script>
+  <meta name="description" content="Browse latest IT, corporate, fintech, and 3PL warehouse job openings in Chennai and across India. Apply online today with Syn Star Staffing Solutions." />
+  <link rel="canonical" href="https://synstarstaffing.com/jobs.html" />
+</head>
+<body style="background:#f8fafc;min-height:100vh;">
+  <div class="top-bar" style="background:#0b162c;color:#e2e8f0;padding:8px 0;font-size:13px;">
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;">
+        <span>🕒 Mon - Fri, 9:30 AM to 6:30 PM</span>
+        <a href="mailto:info@synstarstaffing.com" style="color:#e2e8f0;text-decoration:none;">✉ info@synstarstaffing.com</a>
+        <a href="tel:+919150881630" style="color:#e2e8f0;text-decoration:none;">📞 +91 9150881630</a>
+      </div>
+      <div style="font-size:12px;font-weight:700;">FOLLOW US: in &nbsp; 📷</div>
+    </div>
+  </div>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="images/synstar-logo.jpg" alt="Syn Star" class="brand-img" />
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="jobs.html" class="active">Jobs</a>
+        <a href="company-registration.html">Partner With Us</a>
+        <a href="/blog">Blog</a>
+        <a href="contact.html">Contact Us</a>
+        <a href="user-dashboard.html" class="btn-pill" style="padding:8px 16px;font-size:13px;">My Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width:1100px;margin:28px auto;padding:0 16px 60px;">
+    <div style="background:linear-gradient(135deg,rgba(11,30,70,0.82),rgba(37,99,235,0.78)),url('images/synstar-logo.jpg') center/cover no-repeat;color:#fff;border-radius:18px;padding:36px 28px;margin-bottom:24px;box-shadow:0 14px 36px rgba(37,99,235,0.2);">
+      <span style="display:inline-block;background:rgba(255,255,255,0.18);padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px;">CAREERS AT SYN STAR</span>
+      <h1 style="margin:0 0 8px;font-size:30px;font-weight:800;color:#fff;">Open Job Opportunities</h1>
+      <p style="margin:0;color:#e2e8f0;font-size:15px;">Browse active jobs published by our team and apply in one click.</p>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+      <input type="text" id="pubJobSearch" placeholder="Search job title, company, or location..." style="flex:1;min-width:220px;padding:12px 16px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;font-size:14px;" />
+    </div>
+
+    <style>
+      @keyframes obBorderMove {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 200% 50%; }
+      }
+      .job-ob-wrap {
+        padding: 2px;
+        border-radius: 8px;
+        background: linear-gradient(90deg, #fb923c, #60a5fa, #fb923c, #60a5fa);
+        background-size: 200% 100%;
+        animation: obBorderMove 3.5s linear infinite;
+      }
+      .job-ob-inner {
+        background: #ffffff;
+        border-radius: 6px;
+        padding: 20px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .jobs-layout { display: grid; grid-template-columns: 270px 1fr; gap: 22px; align-items: start; }
+      @media (max-width: 860px) { .jobs-layout { grid-template-columns: 1fr; } }
+    </style>
+
+    <div class="jobs-layout">
+      <aside style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(15,23,42,0.05);">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #e2e8f0;margin-bottom:14px;">
+          <strong style="font-size:15px;">Filters</strong>
+          <button type="button" id="clearJobFilters" style="background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;cursor:pointer;">Clear All</button>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <strong style="font-size:13px;display:block;margin-bottom:8px;">Salary Range</strong>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <input type="number" id="fSalMin" placeholder="Min (₹)" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;" />
+            <input type="number" id="fSalMax" placeholder="Max (₹)" style="width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <strong style="font-size:13px;display:block;margin-bottom:6px;">Job Type</strong>
+          <label style="display:flex;gap:8px;font-size:13px;margin:4px 0;"><input type="checkbox" class="f-type" value="Internship" /> Internship</label>
+          <label style="display:flex;gap:8px;font-size:13px;margin:4px 0;"><input type="checkbox" class="f-type" value="Full-Time" /> Full-Time</label>
+          <label style="display:flex;gap:8px;font-size:13px;margin:4px 0;"><input type="checkbox" class="f-type" value="Part-Time" /> Part-Time</label>
+          <label style="display:flex;gap:8px;font-size:13px;margin:4px 0;"><input type="checkbox" class="f-type" value="Contract" /> Contract</label>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <strong style="font-size:13px;display:block;margin-bottom:6px;">Work Mode</strong>
+          <label style="display:flex;gap:8px;font-size:13px;margin:4px 0;"><input type="checkbox" class="f-mode" value="On-Site" /> On-Site</label>
+          <label style="display:flex;gap:8px;font-size:13px;margin:4px 0;"><input type="checkbox" class="f-mode" value="Remote" /> Remote</label>
+          <label style="display:flex;gap:8px;font-size:13px;margin:4px 0;"><input type="checkbox" class="f-mode" value="Hybrid" /> Hybrid</label>
+        </div>
+
+        <div style="margin-bottom:14px;" id="fFuncBox"></div>
+        <div style="margin-bottom:14px;" id="fExpBox"></div>
+        <div style="margin-bottom:14px;" id="fLocBox"></div>
+
+        <div style="margin-bottom:16px;">
+          <strong style="font-size:13px;display:block;margin-bottom:6px;">Job Posted</strong>
+          <label style="display:flex;gap:8px;font-size:13px;margin:4px 0;"><input type="radio" name="fPosted" value="1" /> Last 24 Hours</label>
+          <label style="display:flex;gap:8px;font-size:13px;margin:4px 0;"><input type="radio" name="fPosted" value="7" /> Last 7 Days</label>
+          <label style="display:flex;gap:8px;font-size:13px;margin:4px 0;"><input type="radio" name="fPosted" value="30" /> Last 30 Days</label>
+        </div>
+
+        <button type="button" id="applyJobFilters" style="width:100%;padding:11px;border:none;border-radius:999px;background:#f97316;color:#fff;font-weight:700;font-size:14px;cursor:pointer;">Apply Filters ↗</button>
+      </aside>
+
+      <div id="pubJobsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;"></div>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+    const token = localStorage.getItem('synstar_token');
+    let allJobs = [];
+    let appliedIds = new Set();
+
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    async function loadPublicJobs() {
+      const [jr, ar] = await Promise.all([
+        fetch(`${API_BASE}/jobs`),
+        token ? fetch(`${API_BASE}/applications/me`, { headers: { Authorization: `Bearer ${token}` } }) : Promise.resolve(null)
+      ]);
+      allJobs = jr.ok ? await jr.json() : [];
+      if (ar && ar.ok) {
+        const apps = await ar.json();
+        appliedIds = new Set(apps.map(a => String(a.jobId)));
+      }
+      const uniq = (arr) => Array.from(new Set(arr.filter(Boolean)));
+      const funcs = uniq(allJobs.map(j => j.jobFunction));
+      const exps = uniq(allJobs.map(j => j.experience));
+      const locs = uniq(allJobs.map(j => j.location));
+      document.getElementById('fFuncBox').innerHTML = funcs.length ? `<strong style="font-size:13px;display:block;margin-bottom:6px;">Job Functions</strong>` + funcs.map(v => `<label style="display:flex;gap:8px;font-size:13px;margin:4px 0;"><input type="checkbox" class="f-func" value="${esc(v)}" /> ${esc(v)}</label>`).join('') : '';
+      document.getElementById('fExpBox').innerHTML = exps.length ? `<strong style="font-size:13px;display:block;margin-bottom:6px;">Experience Level</strong>` + exps.map(v => `<label style="display:flex;gap:8px;font-size:13px;margin:4px 0;"><input type="checkbox" class="f-exp" value="${esc(v)}" /> ${esc(v)}</label>`).join('') : '';
+      document.getElementById('fLocBox').innerHTML = locs.length ? `<strong style="font-size:13px;display:block;margin-bottom:6px;">Locations</strong>` + locs.map(v => `<label style="display:flex;gap:8px;font-size:13px;margin:4px 0;"><input type="checkbox" class="f-loc" value="${esc(v)}" /> ${esc(v)}</label>`).join('') : '';
+      renderPublicJobs();
+    }
+
+    function renderPublicJobs() {
+      const q = (document.getElementById('pubJobSearch').value || '').toLowerCase();
+      const selTypes = Array.from(document.querySelectorAll('.f-type:checked')).map(c => c.value);
+      const selModes = Array.from(document.querySelectorAll('.f-mode:checked')).map(c => c.value);
+      const selFuncs = Array.from(document.querySelectorAll('.f-func:checked')).map(c => c.value);
+      const selExps = Array.from(document.querySelectorAll('.f-exp:checked')).map(c => c.value);
+      const selLocs = Array.from(document.querySelectorAll('.f-loc:checked')).map(c => c.value);
+      const postedDays = Number(document.querySelector('input[name="fPosted"]:checked')?.value || 0);
+      const minSal = Number(document.getElementById('fSalMin').value || 0);
+      const maxSal = Number(document.getElementById('fSalMax').value || 0);
+
+      const list = allJobs.filter(j => {
+        if ((j.status || 'Open') !== 'Open') return false;
+        if (q && !(j.title || '').toLowerCase().includes(q) && !(j.company || '').toLowerCase().includes(q) && !(j.location || '').toLowerCase().includes(q)) return false;
+        if (selTypes.length && !selTypes.includes(j.jobType || 'Full-Time')) return false;
+        if (selModes.length && !selModes.includes(j.workMode || 'On-Site')) return false;
+        if (selFuncs.length && !selFuncs.includes(j.jobFunction)) return false;
+        if (selExps.length && !selExps.includes(j.experience)) return false;
+        if (selLocs.length && !selLocs.includes(j.location)) return false;
+        if (postedDays && j.createdAt && (Date.now() - new Date(j.createdAt).getTime()) > postedDays * 86400000) return false;
+        if (minSal || maxSal) {
+          const num = parseInt(String(j.salary || '').replace(/[^\d]/g, ''), 10) || 0;
+          if (minSal && num < minSal) return false;
+          if (maxSal && num > maxSal) return false;
+        }
+        return true;
+      });
+      document.getElementById('pubJobsGrid').innerHTML = list.map(j => {
+        const initial = (j.company || j.title || 'S')[0].toUpperCase();
+        return `
+          <div class="job-ob-wrap">
+          <div class="job-ob-inner">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                ${j.logoDataUrl ? `<img src="${j.logoDataUrl}" alt="${esc(j.company || 'Company Logo')}" style="width:42px;height:42px;object-fit:contain;border-radius:8px;border:1px solid #e2e8f0;" />` : `<span style="width:42px;height:42px;border-radius:8px;background:#1e40af;color:#fff;font-weight:800;font-size:18px;display:inline-flex;align-items:center;justify-content:center;">${esc(initial)}</span>`}
+                <span style="background:#dcfce7;color:#15803d;font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;">${esc((j.jobType || 'Full-Time').toUpperCase())}</span>
+              </div>
+              <h3 style="margin:0 0 4px;font-size:19px;font-weight:800;color:#0f172a;">${esc(j.title)}</h3>
+              <div style="font-size:13.5px;font-weight:700;color:#1e293b;margin-bottom:4px;">${esc(j.company || 'Syn Star')}</div>
+              <div style="font-size:13px;color:#64748b;margin-bottom:12px;">📍 ${esc(j.location || 'Remote')}</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <span style="background:#f1f5f9;color:#334155;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;">${esc(j.experience || '0-1')}</span>
+                <span style="background:#f1f5f9;color:#334155;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;">🏠 ${esc(j.workMode || 'On-Site')}</span>
+                <span style="background:#f1f5f9;color:#334155;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;">${esc(j.vacancies || '1')} Openings</span>
+              </div>
+            </div>
+            <div style="border-top:1px solid #f1f5f9;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <strong style="font-size:14.5px;color:#1e3a8a;">${esc(j.salary || 'Negotiable')}</strong>
+              <button type="button" onclick="openJobDetail('${esc(j._id)}')" style="background:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#0f172a;">
+                View Details <span style="width:30px;height:30px;border-radius:50%;background:#0f172a;color:#fff;display:inline-flex;align-items:center;justify-content:center;">↗</span>
+              </button>
+            </div>
+          </div>
+          </div>`;
+      }).join('') || '<p style="color:#64748b;">No open jobs available right now.</p>';
+    }
+
+    window.openJobDetail = (id) => {
+      if (!localStorage.getItem('synstar_token')) {
+        alert('Please login first to view job details and apply!');
+        window.location.href = 'login.html';
+        return;
+      }
+      window.location.href = 'job-detail.html?id=' + id;
+    };
+
+    window.applyPublicJob = async (jobId) => {
+      if (!token) { window.location.href = 'login.html'; return; }
+      const r = await fetch(`${API_BASE}/applications`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ jobId })
+      });
+      if (r.ok) loadPublicJobs();
+    };
+
+    document.getElementById('pubJobSearch').addEventListener('input', renderPublicJobs);
+    document.getElementById('applyJobFilters').addEventListener('click', renderPublicJobs);
+    document.getElementById('clearJobFilters').addEventListener('click', () => {
+      document.getElementById('pubJobSearch').value = '';
+      document.getElementById('fSalMin').value = '';
+      document.getElementById('fSalMax').value = '';
+      document.querySelectorAll('#jobsFilterForm input, aside input').forEach(i => { i.checked = false; });
+      renderPublicJobs();
+    });
+    loadPublicJobs();
+  </script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

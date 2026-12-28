@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Register | Syn Star Staffing and Software Solutions Pvt Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="robots" content="noindex, follow" />
+</head>
+<body class="auth-body">
+
+  <div class="auth-card">
+    <a href="index.html" class="auth-logo-wrap">
+      <img src="images/synstar-logo.jpg" alt="Syn Star" />
+    </a>
+    <h1>Create Account</h1>
+    <p class="auth-sub">Register to apply for jobs &amp; track your inquiries</p>
+
+    <form id="userRegisterForm" class="auth-form">
+      <input type="text" id="regUserName" placeholder="Full Name *" required />
+      <input type="email" id="regUserEmail" placeholder="Email Address *" required />
+      <input type="tel" id="regUserPhone" placeholder="Phone Number" />
+      <input type="password" id="regUserPass" placeholder="Password *" required minlength="6" />
+      <button type="submit" class="reg-submit-btn" style="width:100%;">Register</button>
+      <p id="regUserMsg" class="auth-msg"></p>
+    </form>
+
+    <div class="auth-links">
+      <p>Already have an account? <a href="login.html">Login here</a></p>
+      <p><a href="index.html">&larr; Back to Home</a></p>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5000';
+    document.getElementById('userRegisterForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('regUserMsg');
+      msg.textContent = 'Creating account...';
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: document.getElementById('regUserName').value.trim(),
+            email: document.getElementById('regUserEmail').value.trim(),
+            phone: document.getElementById('regUserPhone').value.trim(),
+            password: document.getElementById('regUserPass').value
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          msg.style.color = '#dc2626';
+          msg.textContent = data.message || 'Registration failed';
+          return;
+        }
+        msg.style.color = '#16a34a';
+        msg.textContent = 'Account created! Redirecting to login...';
+        setTimeout(() => { window.location.href = 'login.html'; }, 1000);
+      } catch {
+        msg.style.color = '#dc2626';
+        msg.textContent = 'Server not reachable. Start backend on port 5000.';
+      }
+    });
+  </script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

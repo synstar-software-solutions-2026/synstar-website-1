@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile Dashboard | Syn Star Staffing and Software Solutions Pvt Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Black & Red Page Background + Blue & Black Cards + Royal Profile Avatar */
+    html, body {
+      background: linear-gradient(145deg, #09090b 0%, #240408 55%, #09090b 100%) !important;
+      background-image: linear-gradient(145deg, #09090b 0%, #240408 55%, #09090b 100%) !important;
+      color: #ffffff !important;
+    }
+    .dashboard-container, .main-content, .profile-layout {
+      background: transparent !important;
+    }
+    aside, .sidebar, [class*="sidebar"], [class*="card"], [class*="panel"], form,
+    .progress-banner, .profile-progress-banner, .top-banner {
+      background: linear-gradient(135deg, #090d1a 0%, #172554 55%, #09090b 100%) !important;
+      backdrop-filter: none !important;
+      border: 1px solid rgba(59, 130, 246, 0.35) !important;
+      border-radius: 20px !important;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55) !important;
+      color: #ffffff !important;
+    }
+    .avatar-ring, .profile-avatar, .avatar-wrap {
+      border: 3px solid #eab308 !important;
+      box-shadow: 0 0 24px rgba(234, 179, 8, 0.45) !important;
+      border-radius: 50% !important;
+      background: linear-gradient(135deg, #1e1b4b, #09090b) !important;
+    }
+    input, select, textarea {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      border-radius: 10px !important;
+      color: #ffffff !important;
+    }
+    input::placeholder, textarea::placeholder {
+      color: rgba(255, 255, 255, 0.55) !important;
+    }
+    input:focus, select:focus, textarea:focus {
+      background: rgba(255, 255, 255, 0.14) !important;
+      border-color: #3b82f6 !important;
+      outline: none !important;
+    }
+    label, h1, h2, h3, h4, p, span, .section-title {
+      color: #ffffff !important;
+    }
+    .tab-btn.active, .pill-tab.active, .btn-primary, button[type="submit"] {
+      background: linear-gradient(135deg, #2563eb 0%, #0f172a 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(59, 130, 246, 0.45) !important;
+    }
+    video, .bg-video, .video-overlay {
+      display: none !important;
+    }
+    .progress-fill, .progress-bar-fill {
+      background: linear-gradient(90deg, #eab308, #3b82f6) !important;
+    }
+    .badge, .status-badge, .stat-pill, .sidebar-stat {
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    }
+  </style>
+  <script>
+    if (!localStorage.getItem('synstar_token')) {
+      localStorage.setItem('synstar_redirect', 'user-dashboard.html');
+      window.location.replace('login.html');
+    }
+  </script>
+  <meta name="robots" content="noindex, follow" />
+</head>
+<body class="ud-body">
+  <div class="ud-bg-video-wrap" aria-hidden="true">
+    <video autoplay muted loop playsinline>
+      <source src="videos/dashboard-bg.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <!-- Top Bar -->
+  <style>
+    @keyframes udTopbarWave {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .ud-acc-topbar-card {
+      max-width: 1200px;
+      margin: 16px auto 0;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: linear-gradient(120deg, rgba(15, 23, 42, 0.52), rgba(79, 70, 229, 0.42), rgba(37, 99, 235, 0.45), rgba(15, 23, 42, 0.52));
+      background-size: 250% 250%;
+      animation: udTopbarWave 8s ease-in-out infinite;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    }
+  </style>
+  <header class="ud-acc-topbar-card">
+    <div class="dash-topbar-inner" style="display:flex;justify-content:space-between;align-items:center;width:100%;">
+      <a href="index.html" style="display:flex;align-items:center;gap:12px;color:#fff;">
+        <img src="images/synstar-footer-logo.jpg" alt="SYN STAR" style="height:34px;mix-blend-mode:screen;" />
+      </a>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="my-applications.html" class="btn-pill" style="padding:8px 18px;font-size:13.5px;font-weight:700;background:rgba(255,255,255,0.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.45);color:#ffffff;box-shadow:none;">
+          <span>Applications</span>
+          <span class="btn-circle" style="width:26px;height:26px;font-size:12px;background:rgba(255,255,255,0.25);color:#ffffff;">&#8599;</span>
+        </a>
+        <a href="index.html" style="color:#ffffff;font-size:13.5px;font-weight:700;">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container ud-grid">
+    <!-- Sticky Left Sidebar -->
+    <aside class="ud-sidebar">
+      <div class="ud-ring-wrap">
+        <svg class="ud-ring-svg" viewBox="0 0 112 112">
+          <defs>
+            <linearGradient id="udGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#4f46e5"/>
+            </linearGradient>
+          </defs>
+          <circle class="ud-ring-bg" cx="56" cy="56" r="50"/>
+          <circle id="udRingFg" class="ud-ring-fg" cx="56" cy="56" r="50"/>
+        </svg>
+        <label class="ud-avatar-btn" title="Click or drop photo">
+          <input type="file" id="avatarInput" accept="image/*" hidden />
+          <img id="avatarPreview" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'><rect width='80' height='80' fill='%23e0e7ff'/><circle cx='40' cy='30' r='14' fill='%234f46e5'/><path d='M16 70 C16 52, 64 52, 64 70' fill='%234f46e5'/></svg>" alt="Profile Photo" />
+        </label>
+      </div>
+
+      <h2 id="sideName" style="font-size:20px;font-weight:800;">Candidate</h2>
+      <p id="sideCity" style="font-size:13px;color:var(--text-muted);margin-top:2px;">Location not set</p>
+      <span id="udMilestone" class="ud-milestone-badge">Great start!</span>
+
+      <div class="ud-quick-cards">
+        <div class="ud-q-card"><span>&#127891; Education</span><strong id="qsEdu">0/1</strong></div>
+        <div class="ud-q-card"><span>&#128188; Experience</span><strong id="qsExp">0/1</strong></div>
+        <div class="ud-q-card"><span>&#9889; Skills</span><strong id="qsSkill">0/5</strong></div>
+      </div>
+
+      <div class="profile-side-block" style="text-align:left;padding:16px 4px 4px;border:none;">
+        <h4>CONTACT</h4>
+        <p id="sideEmail" style="font-weight:600;font-size:13px;margin-bottom:4px;">-</p>
+        <p id="sidePhone" style="font-weight:600;font-size:13px;">Add phone number</p>
+        <label class="ud-toggle" style="margin-top:12px;">
+          <input type="checkbox" id="visibleToRecruiters" checked />
+          <span style="font-size:12.5px;">Visible to recruiters</span>
+        </label>
+      </div>
+
+      <div class="ud-hint-card" id="udHintCard">
+        <strong>Next step:</strong> Fill your Personal Info &amp; upload a resume to boost your profile!
+      </div>
+
+      <a href="account-settings.html" class="ud-acc-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-top:14px;background:linear-gradient(135deg,#4f46e5,#2563eb);">
+        ⚙ Account Settings
+      </a>
+    </aside>
+
+    <!-- Right Main Panel -->
+    <div>
+      <!-- Hero Header -->
+      <div class="ud-hero-banner">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div>
+            <h1 id="heroName" style="font-size:26px;font-weight:800;">Welcome, Candidate</h1>
+            <p id="lastUpdatedText" style="font-size:13px;color:#cbd5e1;">Last Updated: Just now</p>
+          </div>
+          <strong id="completionPctText" style="font-size:28px;font-weight:800;">0%</strong>
+        </div>
+        <div class="progress-track" style="background:rgba(255,255,255,0.2);height:10px;">
+          <div id="completionBar" class="progress-fill" style="width:0%;background:linear-gradient(90deg,#38bdf8,#f59e0b);"></div>
+        </div>
+      </div>
+
+      <!-- Pill Tabs -->
+      <div class="ud-pill-tabs">
+        <button type="button" class="ud-tab-btn active" data-tab="tabPersonal">Personal <span class="ud-tab-badge" id="badgePers">0%</span></button>
+        <button type="button" class="ud-tab-btn" data-tab="tabEducation">Education <span class="ud-tab-badge" id="badgeEdu">0%</span></button>
+        <button type="button" class="ud-tab-btn" data-tab="tabExperience">Experience <span class="ud-tab-badge" id="badgeExp">0%</span></button>
+        <button type="button" class="ud-tab-btn" data-tab="tabSkills">Skills <span class="ud-tab-badge" id="badgeSkill">0/5</span></button>
+      </div>
+
+      <form id="userProfileForm" class="ud-glass-panel">
+        <!-- Tab 1: Personal + Resume -->
+        <div id="tabPersonal" class="profile-tab-pane active">
+          <h3 style="margin-bottom:16px;font-size:18px;">Basic Information</h3>
+          <div class="reg-form">
+            <div class="reg-grid-2">
+              <input type="text" id="pFirstName" placeholder="First Name *" required />
+              <input type="text" id="pLastName" placeholder="Last Name *" required />
+              <input type="email" id="pEmail" placeholder="Email Address *" required />
+              <input type="tel" id="pPhone" placeholder="Phone Number *" required />
+              <select id="pGender">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Transgender">Transgender</option>
+              </select>
+              <input type="text" id="pAddress" placeholder="Street Address" />
+              <input type="text" id="pCity" placeholder="Location / City" />
+              <input type="text" id="pPin" placeholder="6-digit Pin Code" />
+              <input type="text" id="pHeadline" placeholder="Headline / Role (e.g., Full-Stack Developer)" />
+              <input type="url" id="pGithub" placeholder="GitHub URL (https://github.com/...)" />
+              <input type="url" id="pLinkedin" placeholder="LinkedIn URL (https://linkedin.com/in/...)" />
+              <input type="url" id="pPortfolio" placeholder="Portfolio URL (https://...)" />
+            </div>
+            <div style="margin-top:14px;">
+              <textarea id="pObjective" rows="3" placeholder="Career Objective (e.g., Full-stack developer pursuing MCA, eager to apply skills in...)" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:rgba(255,255,255,0.92);font-family:inherit;font-size:14px;outline:none;"></textarea>
+            </div>
+
+            <h3 style="margin:24px 0 12px;font-size:18px;">Resume / CV</h3>
+            <div class="resume-upload-row">
+              <label class="ud-dropzone" id="resumeDropzone" style="flex:1;">
+                <input type="file" id="resumeInput" accept=".pdf,.doc,.docx" hidden />
+                <strong>Drop PDF, DOC, or DOCX here or Browse</strong>
+                <p style="font-size:12.5px;color:var(--text-muted);margin-top:4px;">Max 3MB</p>
+              </label>
+              <div class="resume-recent-box">
+                <span style="font-size:11.5px;font-weight:700;color:var(--primary);">RECENTLY UPLOADED</span>
+                <strong id="resumeRecentName" style="display:block;color:var(--navy);margin-top:6px;">No file uploaded yet</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Education -->
+        <div id="tabEducation" class="profile-tab-pane">
+          <div class="dash-panel-head">
+            <h3 style="font-size:18px;">Education Details</h3>
+            <button type="button" id="addEduBtn" class="card-btn" style="margin-top:0;">+ Add Education</button>
+          </div>
+          <div id="eduList" class="dynamic-list"></div>
+        </div>
+
+        <!-- Tab 3: Work Experience -->
+        <div id="tabExperience" class="profile-tab-pane">
+          <div class="dash-panel-head">
+            <h3 style="font-size:18px;">Work Experience</h3>
+            <button type="button" id="addExpBtn" class="card-btn" style="margin-top:0;">+ Add Experience</button>
+          </div>
+          <label class="ud-toggle" style="margin-bottom:16px;">
+            <input type="checkbox" id="isFresherToggle" />
+            <span>I am a fresher (no prior work experience)</span>
+          </label>
+          <div id="expList" class="dynamic-list"></div>
+        </div>
+
+        <!-- Tab 4: Skills -->
+        <div id="tabSkills" class="profile-tab-pane">
+          <div class="dash-panel-head">
+            <h3 style="font-size:18px;">Your Skills (Max 5)</h3>
+            <span id="skillsCounterBadge" style="font-weight:700;color:var(--accent);">0/5 skills</span>
+          </div>
+          <div class="reg-grid-2" style="margin-bottom:14px;">
+            <input type="text" id="skillSearch" placeholder="Search skills..." class="skill-input" />
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="customSkillInput" placeholder="Add custom skill..." class="skill-input" />
+              <button type="button" id="addCustomSkillBtn" class="reg-submit-btn" style="padding:10px 18px;">+ Add</button>
+            </div>
+          </div>
+          <div id="skillsPool" class="skills-pool"></div>
+
+          <hr style="border:none;border-top:1px solid #e2e8f0;margin:24px 0;" />
+          <div class="dash-panel-head">
+            <h3 style="font-size:18px;">Projects</h3>
+            <button type="button" id="addProjBtn" class="card-btn" style="margin-top:0;">+ Add Project</button>
+          </div>
+          <div id="projectsList" class="dynamic-list"></div>
+
+          <div style="margin-top:20px;">
+            <h3 style="font-size:18px;margin-bottom:8px;">Certifications &amp; Achievements</h3>
+            <textarea id="pCertifications" rows="3" placeholder="Enter each certification or achievement on a new line..." style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:rgba(255,255,255,0.92);font-family:inherit;font-size:14px;outline:none;"></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top:28px;padding-top:20px;border-top:1px solid #e2e8f0;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <button type="submit" class="reg-submit-btn">Save Profile</button>
+          <span id="profileSaveMsg" style="font-weight:700;color:var(--accent);"></span>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Sticky Unsaved Save Bar & Toast -->
+  <div id="udSaveBar" class="ud-save-bar">
+    <span>You have unsaved changes</span>
+    <button type="button" onclick="document.getElementById('userProfileForm').requestSubmit()" class="btn-pill" style="padding:7px 16px;font-size:13px;">Save Now</button>
+  </div>
+  <div id="udToast" class="ud-toast"></div>
+
+  <script>
+    const API_BASE = 'http://localhost:5000';
+    const userToken = localStorage.getItem('synstar_token');
+    const loggedUser = JSON.parse(localStorage.getItem('synstar_user') || '{}');
+    if (loggedUser.name) {
+      document.getElementById('sideName').textContent = loggedUser.name;
+      document.getElementById('heroName').textContent = loggedUser.name;
+      const parts = loggedUser.name.split(' ');
+      document.getElementById('pFirstName').value = parts[0] || '';
+      document.getElementById('pLastName').value = parts.slice(1).join(' ') || '';
+    }
+    if (loggedUser.email) {
+      document.getElementById('pEmail').value = loggedUser.email;
+      document.getElementById('sideEmail').textContent = loggedUser.email;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('udToast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function markDirty() {
+      document.getElementById('udSaveBar').classList.add('visible');
+    }
+
+    // Pill Tabs
+    document.querySelectorAll('.ud-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.ud-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.profile-tab-pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    let avatarDataUrl = '';
+    let resumeName = '';
+    let resumeDataUrl = '';
+
+    document.getElementById('avatarInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) return showToast('Image must be under 2MB');
+      const reader = new FileReader();
+      reader.onload = () => {
+        avatarDataUrl = reader.result;
+        document.getElementById('avatarPreview').src = avatarDataUrl;
+        markDirty();
+        updateCompletion();
+
+    // Account Settings initialization & save
+    const accEmailEl = document.getElementById('accEmail');
+    const accPhoneEl = document.getElementById('accPhone');
+    if (accEmailEl && document.getElementById('pEmail')) {
+      accEmailEl.value = document.getElementById('pEmail').value || (localStorage.getItem('synstar_user_email') || '');
+    }
+    if (accPhoneEl && document.getElementById('pPhone')) {
+      accPhoneEl.value = document.getElementById('pPhone').value || '';
+    }
+    document.getElementById('updateAccountBtn')?.addEventListener('click', async () => {
+      const msgEl = document.getElementById('accSaveMsg');
+      const phone = accPhoneEl.value.trim();
+      const currentPassword = document.getElementById('accCurrPass').value;
+      const newPassword = document.getElementById('accNewPass').value;
+      const confPassword = document.getElementById('accConfPass').value;
+      if (newPassword && newPassword !== confPassword) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'New passwords do not match.';
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/auth/account`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ phone, currentPassword, newPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Update failed');
+        if (phone && document.getElementById('pPhone')) {
+          document.getElementById('pPhone').value = phone;
+          updateCompletion();
+        }
+        document.getElementById('accCurrPass').value = '';
+        document.getElementById('accNewPass').value = '';
+        document.getElementById('accConfPass').value = '';
+        msgEl.style.color = '#16a34a';
+        msgEl.textContent = 'Account updated successfully!';
+        showToast('Account updated successfully!');
+      } catch (err) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = err.message;
+      }
+    });
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function handleResumeFile(file) {
+      if (!file) return;
+      const allowed = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+      if (!allowed.includes(file.type) && !/\.(pdf|docx?)$/i.test(file.name)) {
+        return showToast('Only PDF, DOC, or DOCX files allowed!');
+      }
+      if (file.size > 3 * 1024 * 1024) return showToast('Resume must be under 3MB!');
+      resumeName = file.name;
+      document.getElementById('resumeRecentName').textContent = `${resumeName} (${(file.size / 1024).toFixed(0)} KB)`;
+      const reader = new FileReader();
+      reader.onload = () => { resumeDataUrl = reader.result; markDirty(); updateCompletion(); };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById('resumeInput').addEventListener('change', (e) => handleResumeFile(e.target.files[0]));
+    const dropzone = document.getElementById('resumeDropzone');
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      handleResumeFile(e.dataTransfer.files[0]);
+    });
+
+    const selectedSkills = new Set();
+    const eduList = document.getElementById('eduList');
+    const expList = document.getElementById('expList');
+    function addEduRow(data = {}) {
+      const div = document.createElement('div');
+      div.className = 'dyn-item-card';
+      div.innerHTML = `
+        <div class="reg-grid-3">
+          <select class="edu-degree">
+            <option value="">Select Degree</option>
+            <option ${data.degree==="Bachelor's"?'selected':''}>Bachelor's</option>
+            <option ${data.degree==="Master's"?'selected':''}>Master's</option>
+            <option ${data.degree==="PhD"?'selected':''}>PhD</option>
+            <option ${data.degree==="Diploma"?'selected':''}>Diploma</option>
+            <option ${data.degree==="12th"?'selected':''}>12th</option>
+            <option ${data.degree==="10th"?'selected':''}>10th</option>
+          </select>
+          <input type="text" class="edu-inst" placeholder="Institution" value="${data.institution||''}" />
+          <input type="text" class="edu-subj" placeholder="Subject / Specialisation" value="${data.subject||''}" />
+        </div>
+        <div class="reg-grid-3" style="margin-top:10px;">
+          <input type="text" class="edu-grade" placeholder="Grade / GPA" value="${data.grade||''}" />
+          <input type="text" class="edu-loc" placeholder="Location" value="${data.location||''}" />
+          <input type="text" class="edu-year" placeholder="Year of Completion" value="${data.year||''}" />
+        </div>
+        <button type="button" class="dash-del-btn" style="margin-top:10px;" onclick="this.parentElement.remove(); markDirty(); updateCompletion();">Delete</button>
+      `;
+      div.querySelectorAll('input, select').forEach(el => el.addEventListener('input', () => { markDirty(); updateCompletion(); }));
+      eduList.appendChild(div);
+      updateCompletion();
+
+    // Account Settings initialization & save
+    const accEmailEl = document.getElementById('accEmail');
+    const accPhoneEl = document.getElementById('accPhone');
+    if (accEmailEl && document.getElementById('pEmail')) {
+      accEmailEl.value = document.getElementById('pEmail').value || (localStorage.getItem('synstar_user_email') || '');
+    }
+    if (accPhoneEl && document.getElementById('pPhone')) {
+      accPhoneEl.value = document.getElementById('pPhone').value || '';
+    }
+    document.getElementById('updateAccountBtn')?.addEventListener('click', async () => {
+      const msgEl = document.getElementById('accSaveMsg');
+      const phone = accPhoneEl.value.trim();
+      const currentPassword = document.getElementById('accCurrPass').value;
+      const newPassword = document.getElementById('accNewPass').value;
+      const confPassword = document.getElementById('accConfPass').value;
+      if (newPassword && newPassword !== confPassword) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'New passwords do not match.';
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/auth/account`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ phone, currentPassword, newPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Update failed');
+        if (phone && document.getElementById('pPhone')) {
+          document.getElementById('pPhone').value = phone;
+          updateCompletion();
+        }
+        document.getElementById('accCurrPass').value = '';
+        document.getElementById('accNewPass').value = '';
+        document.getElementById('accConfPass').value = '';
+        msgEl.style.color = '#16a34a';
+        msgEl.textContent = 'Account updated successfully!';
+        showToast('Account updated successfully!');
+      } catch (err) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = err.message;
+      }
+    });
+    }
+    document.getElementById('addEduBtn').addEventListener('click', () => addEduRow());
+    addEduRow();
+
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const monthOpts = months.map(m => `<option value="${m}">${m}</option>`).join('');
+    const years = Array.from({length: 30}, (_, i) => 2026 - i).map(y => `<option value="${y}">${y}</option>`).join('');
+
+    function addExpRow(data = {}) {
+      const div = document.createElement('div');
+      div.className = 'dyn-item-card';
+      div.innerHTML = `
+        <div class="reg-grid-2">
+          <input type="text" class="exp-role" placeholder="Job Role" value="${data.jobRole||''}" />
+          <input type="text" class="exp-comp" placeholder="Company" value="${data.company||''}" />
+          <input type="text" class="exp-loc" placeholder="Company Location" value="${data.companyLocation||''}" />
+          <input type="text" class="exp-type" placeholder="Company Type" value="${data.companyType||''}" />
+        </div>
+        <label class="ud-toggle">
+          <input type="checkbox" class="exp-curr" ${data.currentlyWorking?'checked':''} />
+          <span>I am currently working in this role</span>
+        </label>
+        <div class="reg-grid-4">
+          <select class="exp-sm"><option value="">Start Month</option>${monthOpts}</select>
+          <select class="exp-sy"><option value="">Start Year</option>${years}</select>
+          <select class="exp-em"><option value="">End Month</option>${monthOpts}</select>
+          <select class="exp-ey"><option value="">End Year</option>${years}</select>
+        </div>
+        <button type="button" class="dash-del-btn" style="margin-top:10px;" onclick="this.parentElement.remove(); markDirty(); updateCompletion();">Delete</button>
+      `;
+      const currCb = div.querySelector('.exp-curr');
+      const endM = div.querySelector('.exp-em');
+      const endY = div.querySelector('.exp-ey');
+      currCb.addEventListener('change', () => {
+        endM.disabled = currCb.checked;
+        endY.disabled = currCb.checked;
+        markDirty();
+        updateCompletion();
+
+    // Account Settings initialization & save
+    const accEmailEl = document.getElementById('accEmail');
+    const accPhoneEl = document.getElementById('accPhone');
+    if (accEmailEl && document.getElementById('pEmail')) {
+      accEmailEl.value = document.getElementById('pEmail').value || (localStorage.getItem('synstar_user_email') || '');
+    }
+    if (accPhoneEl && document.getElementById('pPhone')) {
+      accPhoneEl.value = document.getElementById('pPhone').value || '';
+    }
+    document.getElementById('updateAccountBtn')?.addEventListener('click', async () => {
+      const msgEl = document.getElementById('accSaveMsg');
+      const phone = accPhoneEl.value.trim();
+      const currentPassword = document.getElementById('accCurrPass').value;
+      const newPassword = document.getElementById('accNewPass').value;
+      const confPassword = document.getElementById('accConfPass').value;
+      if (newPassword && newPassword !== confPassword) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'New passwords do not match.';
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/auth/account`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ phone, currentPassword, newPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Update failed');
+        if (phone && document.getElementById('pPhone')) {
+          document.getElementById('pPhone').value = phone;
+          updateCompletion();
+        }
+        document.getElementById('accCurrPass').value = '';
+        document.getElementById('accNewPass').value = '';
+        document.getElementById('accConfPass').value = '';
+        msgEl.style.color = '#16a34a';
+        msgEl.textContent = 'Account updated successfully!';
+        showToast('Account updated successfully!');
+      } catch (err) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = err.message;
+      }
+    });
+      });
+      div.querySelectorAll('input, select').forEach(el => el.addEventListener('input', () => { markDirty(); updateCompletion(); }));
+      expList.appendChild(div);
+      updateCompletion();
+
+    // Account Settings initialization & save
+    const accEmailEl = document.getElementById('accEmail');
+    const accPhoneEl = document.getElementById('accPhone');
+    if (accEmailEl && document.getElementById('pEmail')) {
+      accEmailEl.value = document.getElementById('pEmail').value || (localStorage.getItem('synstar_user_email') || '');
+    }
+    if (accPhoneEl && document.getElementById('pPhone')) {
+      accPhoneEl.value = document.getElementById('pPhone').value || '';
+    }
+    document.getElementById('updateAccountBtn')?.addEventListener('click', async () => {
+      const msgEl = document.getElementById('accSaveMsg');
+      const phone = accPhoneEl.value.trim();
+      const currentPassword = document.getElementById('accCurrPass').value;
+      const newPassword = document.getElementById('accNewPass').value;
+      const confPassword = document.getElementById('accConfPass').value;
+      if (newPassword && newPassword !== confPassword) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'New passwords do not match.';
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/auth/account`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ phone, currentPassword, newPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Update failed');
+        if (phone && document.getElementById('pPhone')) {
+          document.getElementById('pPhone').value = phone;
+          updateCompletion();
+        }
+        document.getElementById('accCurrPass').value = '';
+        document.getElementById('accNewPass').value = '';
+        document.getElementById('accConfPass').value = '';
+        msgEl.style.color = '#16a34a';
+        msgEl.textContent = 'Account updated successfully!';
+        showToast('Account updated successfully!');
+      } catch (err) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = err.message;
+      }
+    });
+    }
+    document.getElementById('addExpBtn').addEventListener('click', () => addExpRow());
+    addExpRow();
+
+    const projectsList = document.getElementById('projectsList');
+    function addProjRow(data = {}) {
+      const div = document.createElement('div');
+      div.className = 'dyn-item-card';
+      div.innerHTML = `
+        <div class="reg-grid-2">
+          <input type="text" class="proj-title" placeholder="Project Title (e.g., Inventory Management System)" value="${data.title||''}" />
+          <input type="text" class="proj-tech" placeholder="Tech Stack (e.g., React · Node.js · MongoDB)" value="${data.techStack||''}" />
+        </div>
+        <textarea class="proj-desc" rows="2" placeholder="Project highlights / description..." style="width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;border:1.5px solid #cbd5e1;background:rgba(255,255,255,0.92);font-family:inherit;font-size:13.5px;outline:none;">${data.description||''}</textarea>
+        <button type="button" class="dash-del-btn" style="margin-top:10px;" onclick="this.parentElement.remove(); markDirty();">Delete</button>
+      `;
+      div.querySelectorAll('input, textarea').forEach(el => el.addEventListener('input', () => markDirty()));
+      projectsList.appendChild(div);
+    }
+    document.getElementById('addProjBtn').addEventListener('click', () => addProjRow());
+    addProjRow();
+
+    const defaultSkills = [
+      'User-Centered Thinking','Prioritization','Analytics',
+      'Data-Driven Decisions','Agile & Scrum','Market Research','Financial Acumen',
+      'Stakeholder Management','Project Management','Team Leadership','Communication',
+      'Problem Solving','Critical Thinking'
+    ];
+    const skillsPool = document.getElementById('skillsPool');
+
+    function renderSkills(filter = '') {
+      skillsPool.innerHTML = '';
+      const all = Array.from(new Set([...defaultSkills, ...selectedSkills]));
+      all.filter(s => s.toLowerCase().includes(filter.toLowerCase())).forEach(skill => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'skill-chip' + (selectedSkills.has(skill) ? ' active' : '');
+        btn.textContent = (selectedSkills.has(skill) ? '✓ ' : '+ ') + skill;
+        btn.addEventListener('click', () => {
+          if (selectedSkills.has(skill)) {
+            selectedSkills.delete(skill);
+          } else {
+            if (selectedSkills.size >= 5) return showToast('Maximum 5 skills allowed!');
+            selectedSkills.add(skill);
+          }
+          renderSkills(document.getElementById('skillSearch').value);
+          markDirty();
+          updateCompletion();
+
+    // Account Settings initialization & save
+    const accEmailEl = document.getElementById('accEmail');
+    const accPhoneEl = document.getElementById('accPhone');
+    if (accEmailEl && document.getElementById('pEmail')) {
+      accEmailEl.value = document.getElementById('pEmail').value || (localStorage.getItem('synstar_user_email') || '');
+    }
+    if (accPhoneEl && document.getElementById('pPhone')) {
+      accPhoneEl.value = document.getElementById('pPhone').value || '';
+    }
+    document.getElementById('updateAccountBtn')?.addEventListener('click', async () => {
+      const msgEl = document.getElementById('accSaveMsg');
+      const phone = accPhoneEl.value.trim();
+      const currentPassword = document.getElementById('accCurrPass').value;
+      const newPassword = document.getElementById('accNewPass').value;
+      const confPassword = document.getElementById('accConfPass').value;
+      if (newPassword && newPassword !== confPassword) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'New passwords do not match.';
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/auth/account`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ phone, currentPassword, newPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Update failed');
+        if (phone && document.getElementById('pPhone')) {
+          document.getElementById('pPhone').value = phone;
+          updateCompletion();
+        }
+        document.getElementById('accCurrPass').value = '';
+        document.getElementById('accNewPass').value = '';
+        document.getElementById('accConfPass').value = '';
+        msgEl.style.color = '#16a34a';
+        msgEl.textContent = 'Account updated successfully!';
+        showToast('Account updated successfully!');
+      } catch (err) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = err.message;
+      }
+    });
+        });
+        skillsPool.appendChild(btn);
+      });
+    }
+    renderSkills();
+
+    document.getElementById('skillSearch').addEventListener('input', (e) => renderSkills(e.target.value));
+    document.getElementById('addCustomSkillBtn').addEventListener('click', () => {
+      const val = document.getElementById('customSkillInput').value.trim();
+      if (!val) return;
+      if (selectedSkills.size >= 5) return showToast('Maximum 5 skills allowed!');
+      selectedSkills.add(val);
+      document.getElementById('customSkillInput').value = '';
+      renderSkills(document.getElementById('skillSearch').value);
+      markDirty();
+      updateCompletion();
+
+    // Account Settings initialization & save
+    const accEmailEl = document.getElementById('accEmail');
+    const accPhoneEl = document.getElementById('accPhone');
+    if (accEmailEl && document.getElementById('pEmail')) {
+      accEmailEl.value = document.getElementById('pEmail').value || (localStorage.getItem('synstar_user_email') || '');
+    }
+    if (accPhoneEl && document.getElementById('pPhone')) {
+      accPhoneEl.value = document.getElementById('pPhone').value || '';
+    }
+    document.getElementById('updateAccountBtn')?.addEventListener('click', async () => {
+      const msgEl = document.getElementById('accSaveMsg');
+      const phone = accPhoneEl.value.trim();
+      const currentPassword = document.getElementById('accCurrPass').value;
+      const newPassword = document.getElementById('accNewPass').value;
+      const confPassword = document.getElementById('accConfPass').value;
+      if (newPassword && newPassword !== confPassword) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'New passwords do not match.';
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/auth/account`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ phone, currentPassword, newPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Update failed');
+        if (phone && document.getElementById('pPhone')) {
+          document.getElementById('pPhone').value = phone;
+          updateCompletion();
+        }
+        document.getElementById('accCurrPass').value = '';
+        document.getElementById('accNewPass').value = '';
+        document.getElementById('accConfPass').value = '';
+        msgEl.style.color = '#16a34a';
+        msgEl.textContent = 'Account updated successfully!';
+        showToast('Account updated successfully!');
+      } catch (err) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = err.message;
+      }
+    });
+    });
+
+    document.getElementById('customSkillInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('addCustomSkillBtn').click();
+      }
+    });
+
+    function updateCompletion() {
+      const fn = document.getElementById('pFirstName').value.trim();
+      const ln = document.getElementById('pLastName').value.trim();
+      const em = document.getElementById('pEmail').value.trim();
+      const ph = document.getElementById('pPhone').value.trim();
+      const ct = document.getElementById('pCity').value.trim();
+      let persScore = 0;
+      if (fn) persScore += 10;
+      if (ln) persScore += 5;
+      if (em) persScore += 10;
+      if (ph) persScore += 10;
+      if (document.getElementById('pGender').value) persScore += 5;
+      if (ct) persScore += 5;
+      if (document.getElementById('pAddress').value.trim()) persScore += 5;
+      if (resumeName) persScore += 15;
+
+      const hasEdu = !!eduList.querySelector('.edu-inst')?.value.trim();
+      const hasExp = !!expList.querySelector('.exp-role')?.value.trim();
+      const eduScore = hasEdu ? 15 : 0;
+      const expScore = hasExp ? 10 : 0;
+      const skillScore = selectedSkills.size > 0 ? 10 : 0;
+      const total = Math.min(100, persScore + eduScore + expScore + skillScore);
+
+      document.getElementById('sideName').textContent = (fn + ' ' + ln).trim() || 'Candidate';
+      document.getElementById('heroName').textContent = (fn + ' ' + ln).trim() || 'Welcome, Candidate';
+      document.getElementById('sideCity').textContent = ct || 'Location not set';
+      document.getElementById('sideEmail').textContent = em || '-';
+      document.getElementById('sidePhone').textContent = ph || 'Add phone number';
+      document.getElementById('qsEdu').textContent = (hasEdu ? 1 : 0) + '/1';
+      document.getElementById('qsExp').textContent = (hasExp ? 1 : 0) + '/1';
+      document.getElementById('qsSkill').textContent = selectedSkills.size + '/5';
+      document.getElementById('skillsCounterBadge').textContent = selectedSkills.size + '/5 skills';
+      document.getElementById('badgePers').textContent = Math.round((persScore / 65) * 100) + '%';
+      document.getElementById('badgeEdu').textContent = hasEdu ? '100%' : '0%';
+      document.getElementById('badgeExp').textContent = hasExp ? '100%' : '0%';
+      document.getElementById('badgeSkill').textContent = selectedSkills.size + '/5';
+
+      document.getElementById('completionPctText').textContent = total + '%';
+      const accPctEl = document.getElementById('accPctText');
+      if (accPctEl) accPctEl.textContent = total + '%';
+      document.getElementById('completionBar').style.width = total + '%';
+      document.getElementById('udRingFg').style.strokeDashoffset = 314 - (314 * total) / 100;
+
+      const ms = document.getElementById('udMilestone');
+      if (total >= 75) ms.textContent = 'Elite (75-100%)';
+      else if (total >= 50) ms.textContent = 'Pro (50-74%)';
+      else if (total >= 25) ms.textContent = 'Rising Star (25-49%)';
+      else ms.textContent = 'Beginner (0-24%)';
+
+      return total;
+    }
+
+    ['pFirstName','pLastName','pEmail','pPhone','pGender','pCity','pAddress','pPin'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => { markDirty(); updateCompletion(); });
+    });
+    updateCompletion();
+
+    // Account Settings initialization & save
+    const accEmailEl = document.getElementById('accEmail');
+    const accPhoneEl = document.getElementById('accPhone');
+    if (accEmailEl && document.getElementById('pEmail')) {
+      accEmailEl.value = document.getElementById('pEmail').value || (localStorage.getItem('synstar_user_email') || '');
+    }
+    if (accPhoneEl && document.getElementById('pPhone')) {
+      accPhoneEl.value = document.getElementById('pPhone').value || '';
+    }
+    document.getElementById('updateAccountBtn')?.addEventListener('click', async () => {
+      const msgEl = document.getElementById('accSaveMsg');
+      const phone = accPhoneEl.value.trim();
+      const currentPassword = document.getElementById('accCurrPass').value;
+      const newPassword = document.getElementById('accNewPass').value;
+      const confPassword = document.getElementById('accConfPass').value;
+      if (newPassword && newPassword !== confPassword) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'New passwords do not match.';
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/auth/account`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ phone, currentPassword, newPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Update failed');
+        if (phone && document.getElementById('pPhone')) {
+          document.getElementById('pPhone').value = phone;
+          updateCompletion();
+        }
+        document.getElementById('accCurrPass').value = '';
+        document.getElementById('accNewPass').value = '';
+        document.getElementById('accConfPass').value = '';
+        msgEl.style.color = '#16a34a';
+        msgEl.textContent = 'Account updated successfully!';
+        showToast('Account updated successfully!');
+      } catch (err) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = err.message;
+      }
+    });
+
+    document.getElementById('userProfileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const reqFields = [
+        { id: 'pFirstName', label: 'First Name', tab: 'tabPersonal' },
+        { id: 'pLastName', label: 'Last Name', tab: 'tabPersonal' },
+        { id: 'pEmail', label: 'Email Address', tab: 'tabPersonal' },
+        { id: 'pPhone', label: 'Phone Number', tab: 'tabPersonal' }
+      ];
+      for (const f of reqFields) {
+        const el = document.getElementById(f.id);
+        if (!el || !el.value.trim()) {
+          document.querySelector(`.ud-tab-btn[data-tab="${f.tab}"]`)?.click();
+          if (el) {
+            el.style.borderColor = '#ef4444';
+            el.focus();
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          showToast(`Please fill this part: ${f.label}`);
+          return;
+        }
+      }
+      if (selectedSkills.size === 0) {
+        document.querySelector('.ud-tab-btn[data-tab="tabSkills"]')?.click();
+        document.getElementById('skillsPool')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('Please fill this part: Select at least 1 skill');
+        return;
+      }
+      const msg = document.getElementById('profileSaveMsg');
+      msg.textContent = 'Saving...';
+
+      const educations = Array.from(eduList.querySelectorAll('.dyn-item-card')).map(c => ({
+        degree: c.querySelector('.edu-degree').value,
+        institution: c.querySelector('.edu-inst').value,
+        subject: c.querySelector('.edu-subj').value,
+        grade: c.querySelector('.edu-grade').value,
+        location: c.querySelector('.edu-loc').value,
+        year: c.querySelector('.edu-year').value
+      }));
+
+      const experiences = Array.from(expList.querySelectorAll('.dyn-item-card')).map(c => ({
+        jobRole: c.querySelector('.exp-role').value,
+        company: c.querySelector('.exp-comp').value,
+        companyLocation: c.querySelector('.exp-loc').value,
+        companyType: c.querySelector('.exp-type').value,
+        currentlyWorking: c.querySelector('.exp-curr').checked,
+        startMonth: c.querySelector('.exp-sm').value,
+        startYear: c.querySelector('.exp-sy').value,
+        endMonth: c.querySelector('.exp-em').value,
+        endYear: c.querySelector('.exp-ey').value
+      }));
+
+      const payload = {
+        personal: {
+          profilePicture: avatarDataUrl,
+          firstName: document.getElementById('pFirstName').value.trim(),
+          lastName: document.getElementById('pLastName').value.trim(),
+          email: document.getElementById('pEmail').value.trim(),
+          phone: document.getElementById('pPhone').value.trim(),
+          gender: document.getElementById('pGender').value,
+          address: document.getElementById('pAddress').value.trim(),
+          city: document.getElementById('pCity').value.trim(),
+          pinCode: document.getElementById('pPin').value.trim(),
+          headline: document.getElementById('pHeadline').value.trim(),
+          github: document.getElementById('pGithub').value.trim(),
+          linkedin: document.getElementById('pLinkedin').value.trim(),
+          portfolio: document.getElementById('pPortfolio').value.trim(),
+          objective: document.getElementById('pObjective').value.trim()
+        },
+        projects: Array.from(projectsList.querySelectorAll('.dyn-item-card')).map(c => ({
+          title: c.querySelector('.proj-title').value.trim(),
+          techStack: c.querySelector('.proj-tech').value.trim(),
+          description: c.querySelector('.proj-desc').value.trim()
+        })).filter(pr => pr.title),
+        certifications: document.getElementById('pCertifications').value.split('\n').map(s => s.trim()).filter(Boolean),
+        resume: resumeName ? { fileName: resumeName, dataUrl: resumeDataUrl, mimeType: 'application/pdf', size: 0 } : undefined,
+        education: educations.map(e => ({
+          degree: e.degree, institution: e.institution, specialisation: e.subject,
+          grade: e.grade, location: e.location, yearOfCompletion: e.year
+        })),
+        experience: experiences.map(x => ({
+          jobTitle: x.jobRole, company: x.company, employmentType: x.companyType,
+          location: x.companyLocation, isCurrent: x.currentlyWorking,
+          startMonth: x.startMonth, startYear: x.startYear, endMonth: x.endMonth, endYear: x.endYear
+        })),
+        skills: Array.from(selectedSkills)
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/profile/me`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(userToken ? { Authorization: `Bearer ${userToken}` } : {})
+          },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          msg.textContent = 'Saved!';
+          document.getElementById('udSaveBar').classList.remove('visible');
+          document.getElementById('lastUpdatedText').textContent = 'Last Updated: Just now';
+          localStorage.setItem('synstar_latest_profile', JSON.stringify(payload));
+          showToast('Profile saved to MongoDB! Opening your Resume & Job Matches...');
+          setTimeout(() => { window.location.href = 'resume-preview.html'; }, 700);
+        } else {
+          msg.textContent = 'Save failed (Login required)';
+          showToast('Please login first to save your profile.');
+        }
+      } catch {
+        msg.textContent = 'Server offline';
+        showToast('Server not reachable on port 5000.');
+      }
+    });
+
+    // Load saved profile from MongoDB on open
+    if (userToken) {
+      fetch(`${API_BASE}/api/profile/me`, {
+        headers: { Authorization: `Bearer ${userToken}` }
+      })
+      .then(r => r.ok ? r.json() : null)
+      .then(p => {
+        if (!p) return;
+        const per = p.personal || {};
+        if (per.firstName) document.getElementById('pFirstName').value = per.firstName;
+        if (per.lastName) document.getElementById('pLastName').value = per.lastName;
+        if (per.email) document.getElementById('pEmail').value = per.email;
+        if (per.phone) document.getElementById('pPhone').value = per.phone;
+        if (per.gender) document.getElementById('pGender').value = per.gender;
+        if (per.address) document.getElementById('pAddress').value = per.address;
+        if (per.city) document.getElementById('pCity').value = per.city;
+        if (per.pinCode) document.getElementById('pPin').value = per.pinCode;
+        if (per.profilePicture) {
+          avatarDataUrl = per.profilePicture;
+          document.getElementById('avatarPreview').src = avatarDataUrl;
+        }
+        if (p.resume && p.resume.fileName) {
+          resumeName = p.resume.fileName;
+          resumeDataUrl = p.resume.dataUrl || '';
+          document.getElementById('resumeRecentName').textContent = resumeName;
+        }
+        if (Array.isArray(p.education) && p.education.length) {
+          eduList.innerHTML = '';
+          p.education.forEach(e => addEduRow({
+            degree: e.degree, institution: e.institution, subject: e.specialisation,
+            grade: e.grade, location: e.location, year: e.yearOfCompletion
+          }));
+        }
+        if (Array.isArray(p.experience) && p.experience.length) {
+          expList.innerHTML = '';
+          p.experience.forEach(x => addExpRow({
+            jobRole: x.jobTitle, company: x.company, companyType: x.employmentType,
+            companyLocation: x.location, currentlyWorking: x.isCurrent
+          }));
+        }
+        if (Array.isArray(p.skills)) {
+          p.skills.forEach(s => selectedSkills.add(s));
+          renderSkills();
+        }
+        if (p.updatedAt) {
+          document.getElementById('lastUpdatedText').textContent = 'Last Updated: ' + new Date(p.updatedAt).toLocaleDateString();
+        }
+        updateCompletion();
+
+    // Account Settings initialization & save
+    const accEmailEl = document.getElementById('accEmail');
+    const accPhoneEl = document.getElementById('accPhone');
+    if (accEmailEl && document.getElementById('pEmail')) {
+      accEmailEl.value = document.getElementById('pEmail').value || (localStorage.getItem('synstar_user_email') || '');
+    }
+    if (accPhoneEl && document.getElementById('pPhone')) {
+      accPhoneEl.value = document.getElementById('pPhone').value || '';
+    }
+    document.getElementById('updateAccountBtn')?.addEventListener('click', async () => {
+      const msgEl = document.getElementById('accSaveMsg');
+      const phone = accPhoneEl.value.trim();
+      const currentPassword = document.getElementById('accCurrPass').value;
+      const newPassword = document.getElementById('accNewPass').value;
+      const confPassword = document.getElementById('accConfPass').value;
+      if (newPassword && newPassword !== confPassword) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'New passwords do not match.';
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/auth/account`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ phone, currentPassword, newPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Update failed');
+        if (phone && document.getElementById('pPhone')) {
+          document.getElementById('pPhone').value = phone;
+          updateCompletion();
+        }
+        document.getElementById('accCurrPass').value = '';
+        document.getElementById('accNewPass').value = '';
+        document.getElementById('accConfPass').value = '';
+        msgEl.style.color = '#16a34a';
+        msgEl.textContent = 'Account updated successfully!';
+        showToast('Account updated successfully!');
+      } catch (err) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = err.message;
+      }
+    });
+        document.getElementById('udSaveBar').classList.remove('visible');
+      })
+      .catch(() => {});
+    }
+
+    // Fresher Toggle
+    const fresherToggle = document.getElementById('isFresherToggle');
+    if (fresherToggle) {
+      fresherToggle.addEventListener('change', () => {
+        expList.style.display = fresherToggle.checked ? 'none' : 'flex';
+        markDirty();
+        updateCompletion();
+
+    // Account Settings initialization & save
+    const accEmailEl = document.getElementById('accEmail');
+    const accPhoneEl = document.getElementById('accPhone');
+    if (accEmailEl && document.getElementById('pEmail')) {
+      accEmailEl.value = document.getElementById('pEmail').value || (localStorage.getItem('synstar_user_email') || '');
+    }
+    if (accPhoneEl && document.getElementById('pPhone')) {
+      accPhoneEl.value = document.getElementById('pPhone').value || '';
+    }
+    document.getElementById('updateAccountBtn')?.addEventListener('click', async () => {
+      const msgEl = document.getElementById('accSaveMsg');
+      const phone = accPhoneEl.value.trim();
+      const currentPassword = document.getElementById('accCurrPass').value;
+      const newPassword = document.getElementById('accNewPass').value;
+      const confPassword = document.getElementById('accConfPass').value;
+      if (newPassword && newPassword !== confPassword) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'New passwords do not match.';
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/auth/account`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ phone, currentPassword, newPassword })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Update failed');
+        if (phone && document.getElementById('pPhone')) {
+          document.getElementById('pPhone').value = phone;
+          updateCompletion();
+        }
+        document.getElementById('accCurrPass').value = '';
+        document.getElementById('accNewPass').value = '';
+        document.getElementById('accConfPass').value = '';
+        msgEl.style.color = '#16a34a';
+        msgEl.textContent = 'Account updated successfully!';
+        showToast('Account updated successfully!');
+      } catch (err) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = err.message;
+      }
+    });
+      });
+    }
+
+    // Load Recommended Jobs & Apply
+    const udJobsList = document.getElementById('udJobsList');
+    if (udJobsList) {
+      fetch(`${API_BASE}/api/jobs`)
+        .then(r => r.json())
+        .then(jobs => {
+          const list = (Array.isArray(jobs) && jobs.length) ? jobs : [
+            { _id: 'sample-1', title: 'Full-Stack Developer', location: 'Chennai', salary: '8-12 LPA' },
+            { _id: 'sample-2', title: 'HR Talent Specialist', location: 'Chennai', salary: '5-8 LPA' }
+          ];
+          udJobsList.innerHTML = list.map(j => `
+            <div class="ud-q-card">
+              <div><strong>${j.title}</strong><br><small style="color:var(--text-muted);">${j.location} &bull; ${j.salary}</small></div>
+              <button type="button" class="ds-btn ds-btn-primary" style="padding:8px 16px;font-size:12.5px;" onclick="applyJob('${j._id}','${j.title}')">Apply</button>
+            </div>
+          `).join('');
+        })
+        .catch(() => {});
+    }
+
+    window.applyJob = async function (jobId, jobTitle) {
+      if (!userToken) return showToast('Please login first to apply!');
+      try {
+        const res = await fetch(`${API_BASE}/api/applications`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${userToken}` },
+          body: JSON.stringify({ jobId, jobTitle })
+        });
+        const data = await res.json();
+        showToast(res.ok ? `Applied to ${jobTitle}!` : (data.message || 'Already applied'));
+      } catch {
+        showToast('Server offline.');
+      }
+    };
+  </script>
+  <script src="js/ui.js"></script>
+  </body>
+</html>

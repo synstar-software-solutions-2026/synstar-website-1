@@ -1,0 +1,215 @@
+/* =====================================================
+   SYN STAR DESIGN SYSTEM (Phase 1)
+   Brand: Royal Indigo (#4f46e5), Cobalt Blue (#2563eb),
+   Deep Slate (#0f172a), Warm Amber (#f59e0b) highlights.
+   ===================================================== */
+:root {
+  --ds-indigo: #4f46e5;
+  --ds-cobalt: #2563eb;
+  --ds-amber: #f59e0b;
+  --ds-slate-900: #0f172a;
+  --ds-slate-700: #334155;
+  --ds-slate-500: #64748b;
+  --ds-slate-200: #e2e8f0;
+  --ds-bg: #f8fafc;
+  --ds-surface: rgba(255, 255, 255, 0.86);
+  --ds-surface-solid: #ffffff;
+  --ds-border: rgba(255, 255, 255, 0.9);
+  --ds-radius-md: 16px;
+  --ds-radius-lg: 22px;
+  --ds-radius-xl: 28px;
+  --ds-shadow-sm: 0 6px 18px rgba(15, 23, 42, 0.06);
+  --ds-shadow-md: 0 16px 40px rgba(15, 23, 42, 0.09);
+  --ds-shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+  --ds-grad-brand: linear-gradient(135deg, var(--ds-cobalt) 0%, var(--ds-indigo) 100%);
+  --ds-transition: 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.ds-dark {
+  --ds-bg: #070b14;
+  --ds-surface: rgba(15, 23, 42, 0.82);
+  --ds-surface-solid: #0f172a;
+  --ds-border: rgba(99, 102, 241, 0.25);
+  --ds-slate-900: #f8fafc;
+  --ds-slate-700: #cbd5e1;
+  --ds-slate-500: #94a3b8;
+  --ds-slate-200: rgba(148, 163, 184, 0.2);
+}
+
+/* Reusable Glass & Solid Cards */
+.ds-card {
+  background: var(--ds-surface);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: var(--ds-shadow-md);
+  transition: transform var(--ds-transition), box-shadow var(--ds-transition);
+}
+
+.ds-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ds-shadow-lg);
+}
+
+/* Buttons */
+.ds-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ds-btn-primary {
+  background: var(--ds-grad-brand);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+}
+
+.ds-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(79, 70, 229, 0.38);
+}
+
+.ds-btn-ghost {
+  background: transparent;
+  color: var(--ds-slate-900);
+  border: 1px solid var(--ds-slate-200);
+}
+
+/* Scroll Reveal (60fps transform + opacity only) */
+.ds-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ds-reveal.ds-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Toast Notification */
+.ds-toast {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 14px 22px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--ds-shadow-lg);
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(-16px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.ds-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Back to Top Button */
+.ds-back-top {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--ds-grad-brand);
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: var(--ds-shadow-md);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 900;
+}
+
+.ds-back-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.top-bar {
+  background: #0b162c !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  margin: 10px auto 0 !important;
+  max-width: 1220px !important;
+  padding: 10px 18px !important;
+  box-shadow: 0 6px 20px rgba(11, 22, 44, 0.22) !important;
+}
+.top-bar *, .top-bar a { color: #ffffff !important; font-weight: 600; }
+
+@keyframes obSiteBorder {
+  0% { border-color: #fb923c; box-shadow: 0 0 0 1px rgba(251, 146, 60, 0.25), 0 8px 24px rgba(15, 23, 42, 0.05); }
+  50% { border-color: #60a5fa; box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.25), 0 8px 24px rgba(15, 23, 42, 0.05); }
+  100% { border-color: #fb923c; box-shadow: 0 0 0 1px rgba(251, 146, 60, 0.25), 0 8px 24px rgba(15, 23, 42, 0.05); }
+}
+
+.ds-card,
+.service-card,
+.net-card,
+.jd-card,
+.reg-form-card,
+.contact-card,
+.about-card {
+  border: 2px solid #fb923c !important;
+  animation: obSiteBorder 3.5s linear infinite;
+}
+
+.ud-glass-panel,
+.dyn-item-card,
+.ud-hint-card,
+.sec-card,
+.cj-card,
+.ca-card,
+.crd-card,
+.upd-card,
+.ad-card,
+.jd-sum-card,
+.job-match-card,
+.reg-info-card,
+.faq-item,
+.process-card,
+.stat-card {
+  border: 2px solid #fb923c !important;
+  animation: obSiteBorder 3.5s linear infinite;
+}
+
+.expertise-card,
+.bento-card,
+.svc-card,
+.feature-card,
+.why-card,
+.step-card,
+.testimonial-card,
+.feedback-card,
+.card {
+  border: 2px solid #fb923c !important;
+  animation: obSiteBorder 3.5s linear infinite;
+}

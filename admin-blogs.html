@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Manage Blogs | Syn Star Admin</title>
+  <link rel="stylesheet" href="css/admin-theme.css" />
+  <style>
+    html, body { background: linear-gradient(145deg, #09090b 0%, #240408 55%, #09090b 100%) !important; color: #fff !important; }
+    .wrap { max-width: 1100px; margin: 28px auto; padding: 0 16px 60px; }
+    .card { background: linear-gradient(135deg, #090d1a 0%, #172554 55%, #09090b 100%) !important; border: 1px solid rgba(59,130,246,0.35); border-radius: 18px; padding: 24px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.12); color: #fff; }
+    .btn { padding: 6px 12px; border-radius: 8px; border: none; cursor: pointer; font-weight: 700; font-size: 12px; text-decoration: none; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+      <h1 style="margin:0;font-size:22px;">Manage Blogs</h1>
+      <div style="display:flex;gap:10px;">
+        <a href="admin-create-blog.html" class="btn" style="background:#2563eb;">+ Create Blog</a>
+        <a href="admin-dashboard.html" class="btn" style="background:#334155;">&larr; Dashboard</a>
+      </div>
+    </div>
+    <div class="card">
+      <table>
+        <thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="blogRows"><tr><td colspan="4">Loading...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+  <script>
+    const token = localStorage.getItem('synstar_admin_token') || localStorage.getItem('synstar_token');
+    if (!token) window.location.replace('admin-login.html');
+
+    async function loadBlogs() {
+      const res = await fetch('/api/admin/blogs', { headers: { Authorization: 'Bearer ' + token } });
+      const list = await res.json();
+      const tbody = document.getElementById('blogRows');
+      if (!list.length) { tbody.innerHTML = '<tr><td colspan="4">No blog posts yet.</td></tr>'; return; }
+      tbody.innerHTML = list.map(b => `
+        <tr>
+          <td><strong>${b.title}</strong><br><small style="opacity:0.7;">/blog/${b.slug}</small></td>
+          <td>${b.category}</td>
+          <td>${b.status.toUpperCase()}</td>
+          <td style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="admin-create-blog.html?id=${b._id}" class="btn" style="background:#2563eb;">Edit</a>
+            <button onclick="toggleStatus('${b._id}','${b.status}')" class="btn" style="background:#0d9488;">${b.status === 'published' ? 'Unpublish' : 'Publish'}</button>
+            <button onclick="delBlog('${b._id}')" class="btn" style="background:#dc2626;">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+    window.toggleStatus = async (id, cur) => {
+      await fetch('/api/admin/blogs/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify({ status: cur === 'published' ? 'draft' : 'published' })
+      });
+      loadBlogs();
+    };
+    window.delBlog = async (id) => {
+      if (!confirm('Delete this blog post?')) return;
+      await fetch('/api/admin/blogs/' + id, { method: 'DELETE', headers: { Authorization: 'Bearer ' + token } });
+      loadBlogs();
+    };
+    loadBlogs();
+  </script>
+</body>
+</html>

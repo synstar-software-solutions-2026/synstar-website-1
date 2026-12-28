@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create New Job | Syn Star Admin</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('synstar_adm_theme') || 'slate';
+      document.documentElement.setAttribute('data-adm-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/admin-theme.css" />
+  <style>
+    body { background: #F8FAFC !important; color: #0F172A !important; }
+    .cj-wrap { max-width: 1140px; margin: 28px auto; padding: 0 16px 60px; }
+    .cj-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 20px; align-items: start; }
+    .cj-card { background: #FFFFFF !important; border: 1px solid #E2E8F0 !important; border-radius: 12px; padding: 22px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); margin-bottom: 18px; color: #0F172A !important; }
+    .cj-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .cj-lbl { display: block; font-size: 11.5px; font-weight: 700; color: #334155; text-transform: uppercase; letter-spacing: 0.04em; margin: 12px 0 6px; }
+    .cj-inp { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; color: #0F172A; font-size: 13.5px; }
+    .cj-prev-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--adm-border); font-size: 13px; }
+    @media (max-width: 860px) { .cj-grid, .cj-row-2 { grid-template-columns: 1fr; } }
+  </style>
+  <style>
+    /* Black & Red Page Background + Blue & Black Cards & Forms (Matching User Dashboard) */
+    html, body {
+      background: linear-gradient(145deg, #09090b 0%, #240408 55%, #09090b 100%) !important;
+      background-image: linear-gradient(145deg, #09090b 0%, #240408 55%, #09090b 100%) !important;
+      color: #ffffff !important;
+    }
+    aside, .sidebar, [class*="sidebar"], [class*="card"], [class*="panel"], form {
+      background: linear-gradient(135deg, #090d1a 0%, #172554 55%, #09090b 100%) !important;
+      backdrop-filter: none !important;
+      border: 1px solid rgba(59, 130, 246, 0.35) !important;
+      border-radius: 18px !important;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55) !important;
+      color: #ffffff !important;
+    }
+    input, select, textarea {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      border-radius: 10px !important;
+      color: #ffffff !important;
+    }
+    label, h1, h2, h3, h4, p, span { color: #ffffff !important; }
+  </style>
+</head>
+<body>
+  <div class="cj-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h1 style="margin:0;font-size:22px;font-weight:800;">➕ Create New Job</h1>
+        <div style="font-size:12.5px;color:var(--adm-muted);margin-top:4px;">Dashboard / Job Management / Create</div>
+      </div>
+      <a href="admin-dashboard.html" class="adm-btn" style="text-decoration:none;padding:9px 16px;">← Back</a>
+    </div>
+
+    <form id="createJobForm" class="cj-grid">
+      <div>
+        <!-- Basic Information -->
+        <div class="cj-card">
+          <h3 style="margin:0 0 10px;font-size:16px;">💼 Basic Information</h3>
+          <label class="cj-lbl">JOB TITLE *</label>
+          <input type="text" id="cjTitle" class="cj-inp" placeholder="e.g. Software Developer, Chef Master" required />
+          <div class="cj-row-2">
+            <div>
+              <label class="cj-lbl">JOB TYPE *</label>
+              <select id="cjType" class="cj-inp" required>
+                <option value="">Select Job Type</option>
+                <option value="Full-Time">Full-Time</option>
+                <option value="Part-Time">Part-Time</option>
+                <option value="Contract">Contract</option>
+                <option value="Internship">Internship</option>
+              </select>
+            </div>
+            <div>
+              <label class="cj-lbl">WORK MODE *</label>
+              <select id="cjMode" class="cj-inp" required>
+                <option value="">Select Work Mode</option>
+                <option value="On-Site">On-Site</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+            <div>
+              <label class="cj-lbl">JOB FUNCTION *</label>
+              <select id="cjFunc" class="cj-inp" required>
+                <option value="">Select Job Function</option>
+                <option value="CRE">CRE</option>
+                <option value="HR Department">HR Department</option>
+                <option value="IT & Software">IT &amp; Software</option>
+              </select>
+            </div>
+            <div>
+              <label class="cj-lbl">STATUS *</label>
+              <select id="cjStatus" class="cj-inp" required>
+                <option value="Open">Open</option>
+                <option value="Closed">Closed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Company Details -->
+        <div class="cj-card">
+          <h3 style="margin:0 0 10px;font-size:16px;">🏢 Company Details</h3>
+          <div class="cj-row-2">
+            <div>
+              <label class="cj-lbl">COMPANY NAME *</label>
+              <input type="text" id="cjCompany" class="cj-inp" placeholder="e.g. TechPro Solutions" required />
+            </div>
+            <div>
+              <label class="cj-lbl">JOB LOCATION *</label>
+              <input type="text" id="cjLocation" class="cj-inp" placeholder="e.g. Chennai, India" required />
+            </div>
+          </div>
+          <label class="cj-lbl">COMPANY LOGO</label>
+          <input type="file" id="cjLogo" class="cj-inp" accept=".jpg,.jpeg,.png,.gif" />
+          <div style="font-size:12px;color:var(--adm-muted);margin-top:4px;">Accepted: JPG, PNG, GIF — Max 2MB</div>
+        </div>
+
+        <!-- Job Details -->
+        <div class="cj-card">
+          <h3 style="margin:0 0 10px;font-size:16px;">📋 Job Details</h3>
+          <div class="cj-row-2">
+            <div>
+              <label class="cj-lbl">NO. OF VACANCIES *</label>
+              <input type="number" id="cjVacancies" class="cj-inp" placeholder="e.g. 5" required />
+            </div>
+            <div>
+              <label class="cj-lbl">EXPERIENCE REQUIRED *</label>
+              <input type="text" id="cjExp" class="cj-inp" placeholder="e.g. 2-3 years" required />
+            </div>
+            <div>
+              <label class="cj-lbl">ANNUAL SALARY FROM (INR) *</label>
+              <input type="text" id="cjSalMin" class="cj-inp" placeholder="Min salary" required />
+            </div>
+            <div>
+              <label class="cj-lbl">ANNUAL SALARY TO (INR) *</label>
+              <input type="text" id="cjSalMax" class="cj-inp" placeholder="Max salary" required />
+            </div>
+            <div>
+              <label class="cj-lbl">START DATE *</label>
+              <input type="date" id="cjStart" class="cj-inp" required />
+            </div>
+            <div>
+              <label class="cj-lbl">EXPIRY DATE *</label>
+              <input type="date" id="cjExpiry" class="cj-inp" required />
+            </div>
+          </div>
+          <label class="cj-lbl">SKILLS (COMMA SEPARATED) *</label>
+          <input type="text" id="cjSkills" class="cj-inp" placeholder="e.g. React, Node.js, MongoDB" required />
+        </div>
+
+        <!-- Candidate Requirements -->
+        <div class="cj-card" style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>❓ Candidate Requirements (Assets / Docs)</strong>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;"><input type="checkbox" id="cjReqToggle" /> Enable</label>
+        </div>
+
+        <!-- Descriptions -->
+        <div class="cj-card">
+          <h3 style="margin:0 0 10px;font-size:16px;">📝 Descriptions</h3>
+          <label class="cj-lbl">JOB DESCRIPTION *</label>
+          <textarea id="cjDesc" class="cj-inp" rows="3" placeholder="Enter detailed job description..." required></textarea>
+          <label class="cj-lbl">RESPONSIBILITIES *</label>
+          <textarea id="cjResp" class="cj-inp" rows="3" placeholder="Enter responsibilities (one per line)..." required></textarea>
+          <label class="cj-lbl">REQUIREMENTS *</label>
+          <textarea id="cjReq" class="cj-inp" rows="3" placeholder="Enter requirements (one per line)..." required></textarea>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <div class="cj-card">
+          <h3 style="margin:0 0 8px;font-size:16px;">🚀 Publish Job</h3>
+          <p style="font-size:12.5px;color:var(--adm-muted);margin:0 0 14px;">Review all fields before publishing. Fields marked * are required.</p>
+          <button type="submit" class="adm-btn" style="width:100%;padding:12px;font-weight:700;">🚀 Publish Job</button>
+          <div style="text-align:center;margin-top:10px;"><a href="admin-dashboard.html" style="font-size:12.5px;color:var(--adm-muted);text-decoration:none;">Cancel &amp; go back</a></div>
+          <div id="cjMsg" style="font-size:12.5px;font-weight:700;margin-top:8px;"></div>
+        </div>
+
+        <div class="cj-card">
+          <h3 style="margin:0 0 10px;font-size:16px;">👁 Live Preview</h3>
+          <strong id="pvTitle" style="font-size:15px;">—</strong>
+          <div id="pvCompany" style="font-size:12.5px;color:var(--adm-muted);margin-bottom:8px;">—</div>
+          <div class="cj-prev-row"><span>Location</span><strong id="pvLoc">—</strong></div>
+          <div class="cj-prev-row"><span>Work Mode</span><strong id="pvMode">—</strong></div>
+          <div class="cj-prev-row"><span>Experience</span><strong id="pvExp">—</strong></div>
+          <div class="cj-prev-row"><span>Salary</span><strong id="pvSal">—</strong></div>
+          <div class="cj-prev-row" style="border:none;"><span>Vacancies</span><strong id="pvVac">—</strong></div>
+        </div>
+
+        <div class="cj-card">
+          <h3 style="margin:0 0 10px;font-size:16px;">💡 Tips</h3>
+          <ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--adm-muted);line-height:1.7;">
+            <li>Use a clear, specific job title to attract the right candidates.</li>
+            <li>List skills as comma-separated values for best results.</li>
+            <li>Enter responsibilities and requirements one per line.</li>
+            <li>Set a realistic expiry date to keep listings fresh.</li>
+          </ul>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+    const token = localStorage.getItem('synstar_admin_token');
+    if (!token) window.location.href = 'admin-login.html';
+    const editId = new URLSearchParams(location.search).get('id');
+
+    if (editId) {
+      document.querySelector('h1').textContent = '✎ Edit Job';
+      document.querySelector('button[type="submit"]').textContent = '✓ Update Job';
+      fetch(`${API_BASE}/jobs`).then(r => r.json()).then(jobs => {
+        const j = (jobs || []).find(x => x._id === editId);
+        if (!j) return;
+        document.getElementById('cjTitle').value = j.title || '';
+        document.getElementById('cjType').value = j.jobType || 'Full-Time';
+        document.getElementById('cjMode').value = j.workMode || 'On-Site';
+        document.getElementById('cjFunc').value = j.jobFunction || 'CRE';
+        document.getElementById('cjStatus').value = j.status || 'Open';
+        document.getElementById('cjCompany').value = j.company || '';
+        document.getElementById('cjLocation').value = j.location || '';
+        document.getElementById('cjVacancies').value = j.vacancies || '';
+        document.getElementById('cjExp').value = j.experience || '';
+        const salParts = String(j.salary || '').replace(/[₹,\s]/g, '').split('-');
+        document.getElementById('cjSalMin').value = salParts[0] || '';
+        document.getElementById('cjSalMax').value = salParts[1] || '';
+        document.getElementById('cjStart').required = false;
+        document.getElementById('cjExpiry').required = false;
+        document.getElementById('cjSkills').value = (j.skills || []).join(', ');
+        document.getElementById('cjDesc').value = j.description || '';
+        document.getElementById('cjResp').value = (j.responsibilities || []).join('\n');
+        document.getElementById('cjReq').value = (j.requirements || []).join('\n');
+        syncPreview();
+      });
+    }
+
+    function syncPreview() {
+      document.getElementById('pvTitle').textContent = document.getElementById('cjTitle').value || '—';
+      document.getElementById('pvCompany').textContent = document.getElementById('cjCompany').value || '—';
+      document.getElementById('pvLoc').textContent = document.getElementById('cjLocation').value || '—';
+      document.getElementById('pvMode').textContent = document.getElementById('cjMode').value || '—';
+      document.getElementById('pvExp').textContent = document.getElementById('cjExp').value || '—';
+      const s1 = document.getElementById('cjSalMin').value;
+      const s2 = document.getElementById('cjSalMax').value;
+      document.getElementById('pvSal').textContent = (s1 || s2) ? `₹${s1 || 0} - ₹${s2 || 0}` : '—';
+      document.getElementById('pvVac').textContent = document.getElementById('cjVacancies').value || '—';
+    }
+    document.querySelectorAll('#createJobForm input, #createJobForm select').forEach(el => el.addEventListener('input', syncPreview));
+
+    document.getElementById('createJobForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('cjMsg');
+      try {
+        const logoFile = document.getElementById('cjLogo')?.files?.[0];
+        const logoDataUrl = await new Promise(r => {
+          if (!logoFile) return r(undefined);
+          const fr = new FileReader(); fr.onload = () => r(fr.result); fr.onerror = () => r(undefined); fr.readAsDataURL(logoFile);
+        });
+        const bodyObj = {
+            title: document.getElementById('cjTitle').value.trim(),
+            jobType: document.getElementById('cjType').value,
+            workMode: document.getElementById('cjMode').value,
+            jobFunction: document.getElementById('cjFunc').value,
+            status: document.getElementById('cjStatus').value,
+            company: document.getElementById('cjCompany').value.trim(),
+            location: document.getElementById('cjLocation').value.trim(),
+            vacancies: document.getElementById('cjVacancies').value,
+            experience: document.getElementById('cjExp').value.trim(),
+            salary: `₹${document.getElementById('cjSalMin').value} - ₹${document.getElementById('cjSalMax').value}`,
+            skills: document.getElementById('cjSkills').value.split(',').map(s => s.trim()).filter(Boolean),
+            description: document.getElementById('cjDesc').value.trim(),
+            responsibilities: document.getElementById('cjResp').value.split('\n').map(s => s.trim()).filter(Boolean),
+            requirements: document.getElementById('cjReq').value.split('\n').map(s => s.trim()).filter(Boolean)
+        };
+        if (logoDataUrl) bodyObj.logoDataUrl = logoDataUrl;
+        const res = await fetch(editId ? `${API_BASE}/jobs/${editId}` : `${API_BASE}/jobs`, {
+          method: editId ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify(bodyObj)
+        });
+        if (!res.ok) throw new Error('Failed to publish job');
+        msg.style.color = '#16a34a';
+        msg.textContent = '✓ Job published! Redirecting...';
+        setTimeout(() => { window.location.href = 'admin-dashboard.html'; }, 700);
+      } catch (err) {
+        msg.style.color = '#dc2626';
+        msg.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>

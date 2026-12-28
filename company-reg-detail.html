@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Registration Details | Syn Star Admin</title>
+  <script>
+    (function () {
+      var t = localStorage.getItem('synstar_adm_theme') || 'slate';
+      document.documentElement.setAttribute('data-adm-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/admin-theme.css" />
+  <style>
+    .crd-wrap { max-width: 1100px; margin: 28px auto; padding: 0 16px 60px; }
+    .crd-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; align-items: start; }
+    .crd-card { background: var(--adm-surface); border: 1px solid var(--adm-border); border-radius: 12px; padding: 20px; box-shadow: var(--adm-shadow); margin-bottom: 18px; }
+    .crd-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--adm-border); gap: 12px; font-size: 13.5px; }
+    .crd-row:last-child { border-bottom: none; }
+    .crd-lbl { font-size: 11.5px; font-weight: 700; color: var(--adm-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    @media (max-width: 820px) { .crd-grid { grid-template-columns: 1fr; } }
+  </style>
+  <meta name="robots" content="noindex, follow" />
+</head>
+<body>
+  <div class="crd-wrap">
+    <div style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <a href="admin-dashboard.html" class="adm-btn" style="text-decoration:none;padding:9px 16px;">← Back to Company Registrations</a>
+    </div>
+
+    <!-- Top Summary Card -->
+    <div class="crd-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div id="crdLogoBox" style="width:54px;height:54px;border-radius:12px;background:#e0e7ff;color:#4f46e5;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;overflow:hidden;">C</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 id="crdTopName" style="margin:0;font-size:20px;">Loading...</h2>
+            <span id="crdTopBadge" class="st-new" style="padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;">• New</span>
+          </div>
+          <div id="crdTopMeta" style="font-size:13px;color:var(--adm-muted);margin-top:4px;"></div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="crd-lbl">SUBMITTED</div>
+        <div id="crdTopDate" style="font-size:13.5px;font-weight:700;margin-top:2px;">-</div>
+      </div>
+    </div>
+
+    <div class="crd-grid">
+      <div>
+        <!-- Personal Information Card -->
+        <div class="crd-card">
+          <h3 style="margin:0 0 12px;font-size:15px;">👤 PERSONAL INFORMATION</h3>
+          <div class="crd-row"><span class="crd-lbl">FULL NAME</span><strong id="cFullName">-</strong></div>
+          <div class="crd-row"><span class="crd-lbl">EMAIL</span><span id="cEmail">-</span></div>
+          <div class="crd-row"><span class="crd-lbl">MOBILE</span><span id="cMobile">-</span></div>
+          <div class="crd-row"><span class="crd-lbl">LOCATION</span><span id="cLocation">-</span></div>
+        </div>
+
+        <!-- Company Information Card -->
+        <div class="crd-card">
+          <h3 style="margin:0 0 12px;font-size:15px;">🏢 COMPANY INFORMATION</h3>
+          <div class="crd-row"><span class="crd-lbl">COMPANY NAME</span><strong id="cCompany">-</strong></div>
+          <div class="crd-row"><span class="crd-lbl">WEBSITE</span><span id="cWebsite">-</span></div>
+          <div class="crd-row"><span class="crd-lbl">POSITION</span><span id="cPosition">-</span></div>
+          <div class="crd-row"><span class="crd-lbl">SALARY EXPECTED</span><span id="cSalary">-</span></div>
+          <div class="crd-row"><span class="crd-lbl">EXPERIENCE</span><span id="cExp">-</span></div>
+          <div class="crd-row"><span class="crd-lbl">ADDRESS</span><span id="cAddress">-</span></div>
+        </div>
+
+        <!-- Job Description Card -->
+        <div class="crd-card">
+          <h3 style="margin:0 0 10px;font-size:15px;">📄 JOB DESCRIPTION</h3>
+          <p id="cDesc" style="margin:0;line-height:1.6;">-</p>
+          <div id="cJdBox" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <div>
+        <!-- Update Status Card -->
+        <div class="crd-card">
+          <h3 style="margin:0 0 12px;font-size:15px;">📝 UPDATE STATUS</h3>
+          <label class="crd-lbl" style="display:block;margin-bottom:6px;">STATUS</label>
+          <select id="cStatusSel" class="adm-search" style="width:100%;padding:10px;margin-bottom:12px;">
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Accepted">Accepted</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+          <label class="crd-lbl" style="display:block;margin-bottom:6px;">ADMIN NOTES</label>
+          <textarea id="cNotes" class="adm-search" rows="3" placeholder="Add notes or comments..." style="width:100%;padding:10px;margin-bottom:12px;"></textarea>
+          <button type="button" id="cSaveStatusBtn" class="adm-btn" style="width:100%;padding:11px;">✓ Update Status</button>
+          <div id="cSaveMsg" style="font-size:12.5px;font-weight:700;margin-top:8px;"></div>
+        </div>
+
+        <!-- System Information Card -->
+        <div class="crd-card">
+          <h3 style="margin:0 0 12px;font-size:15px;">ℹ SYSTEM INFORMATION</h3>
+          <div class="crd-row"><span class="crd-lbl">SUBMITTED</span><span id="cSysSub">-</span></div>
+          <div class="crd-row"><span class="crd-lbl">LAST UPDATED</span><span id="cSysUpd">-</span></div>
+          <div class="crd-row"><span class="crd-lbl">IP ADDRESS</span><span id="cSysIp">Local network</span></div>
+          <div class="crd-row"><span class="crd-lbl">RECORD ID</span><span id="cSysId">-</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+    const token = localStorage.getItem('synstar_admin_token');
+    if (!token) window.location.href = 'admin-login.html';
+    const id = new URLSearchParams(location.search).get('id');
+
+    async function loadDetail() {
+      const res = await fetch(`${API_BASE}/admin/dashboard`, { headers: { Authorization: `Bearer ${token}` } });
+      if (!res.ok) return;
+      const d = await res.json();
+      const r = (d.registrations || []).find(x => x._id === id);
+      if (!r) return;
+      const name = r.fullName || r.contactName || 'Contact';
+      document.getElementById('crdTopName').textContent = name;
+      document.getElementById('crdTopBadge').textContent = '• ' + (r.status || 'New');
+      document.getElementById('crdTopMeta').textContent = `${r.companyName || '-'} • ${r.position || r.role || '-'} • ${r.email || '-'}`;
+      document.getElementById('crdTopDate').textContent = r.createdAt ? new Date(r.createdAt).toLocaleString() : '-';
+      if (r.logoDataUrl) {
+        document.getElementById('crdLogoBox').innerHTML = `<img src="${r.logoDataUrl}" style="width:100%;height:100%;object-fit:cover;" />`;
+      } else {
+        document.getElementById('crdLogoBox').textContent = name[0].toUpperCase();
+      }
+      document.getElementById('cFullName').textContent = name;
+      document.getElementById('cEmail').textContent = r.email || '-';
+      document.getElementById('cMobile').textContent = r.mobile || r.phone || '-';
+      document.getElementById('cLocation').textContent = r.location || '-';
+      document.getElementById('cCompany').textContent = r.companyName || '-';
+      document.getElementById('cWebsite').innerHTML = r.website ? `<a href="${r.website}" target="_blank">${r.website}</a>` : '-';
+      document.getElementById('cPosition').textContent = r.position || r.role || r.positionRole || '-';
+      document.getElementById('cSalary').textContent = r.salaryRange || '-';
+      document.getElementById('cExp').textContent = r.experience || '-';
+      document.getElementById('cAddress').textContent = r.address || '-';
+      document.getElementById('cDesc').textContent = r.jobDescription || r.description || '-';
+      if (r.jdDataUrl) {
+        document.getElementById('cJdBox').innerHTML = `<a href="${r.jdDataUrl}" download="${r.jdFileName || 'job-description.pdf'}" class="adm-btn" style="text-decoration:none;display:inline-block;padding:8px 14px;">⬇ Download JD (${r.jdFileName || 'Brief'})</a>`;
+      }
+      document.getElementById('cStatusSel').value = r.status || 'Pending';
+      document.getElementById('cSysSub').textContent = r.createdAt ? new Date(r.createdAt).toLocaleString() : '-';
+      document.getElementById('cSysUpd').textContent = r.updatedAt ? new Date(r.updatedAt).toLocaleString() : '-';
+      document.getElementById('cSysId').textContent = '#' + r._id.slice(-6);
+    }
+    loadDetail();
+
+    document.getElementById('cSaveStatusBtn').addEventListener('click', async () => {
+      const status = document.getElementById('cStatusSel').value;
+      const res = await fetch(`${API_BASE}/admin/registrations/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ status })
+      });
+      if (res.ok) {
+        document.getElementById('crdTopBadge').textContent = '• ' + status;
+        const msg = document.getElementById('cSaveMsg');
+        msg.style.color = '#16a34a';
+        msg.textContent = '✓ Status updated!';
+      }
+    });
+  </script>
+</body>
+</html>

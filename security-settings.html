@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Settings | Syn Star Staffing</title>
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    @keyframes udTopbarWave {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .ud-acc-topbar-card {
+      max-width: 960px;
+      margin: 16px auto 0;
+      padding: 12px 22px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(120deg, rgba(15, 23, 42, 0.52), rgba(79, 70, 229, 0.42), rgba(37, 99, 235, 0.45), rgba(15, 23, 42, 0.52));
+      background-size: 250% 250%;
+      animation: udTopbarWave 8s ease-in-out infinite;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    }
+    .sec-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sec-card:hover { box-shadow: 0 10px 26px rgba(79, 70, 229, 0.08); }
+    .sec-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .sec-btn:hover { background: #e0e7ff; border-color: #4f46e5; color: #4f46e5; }
+    .sec-primary-btn {
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      color: #ffffff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sec-primary-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(79, 70, 229, 0.28); }
+    .sec-switch { position: relative; display: inline-block; width: 46px; height: 26px; }
+    .sec-switch input { opacity: 0; width: 0; height: 0; }
+    .sec-slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #cbd5e1; border-radius: 999px; transition: 0.25s;
+    }
+    .sec-slider:before {
+      content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px;
+      background: #ffffff; border-radius: 50%; transition: 0.25s;
+    }
+    .sec-switch input:checked + .sec-slider { background: #4f46e5; }
+    .sec-switch input:checked + .sec-slider:before { transform: translateX(20px); }
+    .sec-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; z-index: 9999; padding: 16px;
+    }
+    .sec-modal-backdrop.open { display: flex; }
+    .sec-modal {
+      background: #ffffff; border-radius: 12px; max-width: 460px; width: 100%; padding: 24px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25); color: #0f172a;
+    }
+  </style>
+  <meta name="robots" content="noindex, follow" />
+</head>
+<body class="ud-body">
+  <div class="ud-bg-video-wrap" aria-hidden="true">
+    <video autoplay muted loop playsinline>
+      <source src="videos/dashboard-bg.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <header class="ud-acc-topbar-card">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;color:#ffffff;font-weight:800;font-size:17px;text-decoration:none;">
+      <img src="images/synstar-logo.jpg" alt="Syn Star" style="height:34px;border-radius:6px;" />
+      <span>Syn Star</span>
+    </a>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <a href="account-settings.html" class="ds-btn ds-btn-ghost" style="color:#ffffff;border-color:rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);font-weight:700;">← Account Settings</a>
+      <a href="user-dashboard.html" class="ds-btn ds-btn-ghost" style="color:#ffffff;border-color:rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);font-weight:700;">Dashboard</a>
+    </div>
+  </header>
+
+  <main style="max-width:860px;margin:28px auto;padding:0 16px 60px;">
+    <div class="ud-glass-panel" style="padding:28px;">
+      <h1 style="font-size:24px;font-weight:800;color:#0f172a;margin-bottom:4px;">Security Settings</h1>
+      <p style="font-size:13.5px;color:#64748b;margin-bottom:22px;">Manage your account security, 2FA, and active login sessions</p>
+
+      <!-- 1. Two-Factor Authentication -->
+      <div class="sec-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h3 style="font-size:16px;font-weight:700;color:#0f172a;margin:0 0 4px;">Two-Factor Authentication (2FA)</h3>
+            <p style="font-size:13px;color:#64748b;margin:0;">Add an extra layer of security to your account using Google Authenticator</p>
+          </div>
+          <span id="tfaStatusBadge" style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;background:#f1f5f9;color:#475569;">Disabled</span>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="button" id="open2faBtn" class="sec-btn">🛡 Enable 2FA</button>
+          <button type="button" id="disable2faBtn" class="sec-btn" style="display:none;color:#dc2626;border-color:#fecaca;background:#fef2f2;">Disable 2FA</button>
+        </div>
+      </div>
+
+      <!-- 2. Active Sessions -->
+      <div class="sec-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h3 style="font-size:16px;font-weight:700;color:#0f172a;margin:0 0 4px;">Active Sessions</h3>
+            <p style="font-size:13px;color:#64748b;margin:0;">Manage devices and locations where you're currently logged in</p>
+          </div>
+          <button type="button" id="logoutAllBtn" class="sec-btn" style="display:none;color:#dc2626;">Log out all other devices</button>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="button" id="viewSessionsBtn" class="sec-btn">💻 View Active Sessions</button>
+        </div>
+        <div id="sessionsList" style="display:grid;gap:10px;margin-top:14px;"></div>
+      </div>
+
+      <!-- 2b. Trusted Devices -->
+      <div class="sec-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h3 style="font-size:16px;font-weight:700;color:#0f172a;margin:0 0 4px;">Trusted Devices</h3>
+            <p style="font-size:13px;color:#64748b;margin:0;">Devices that can skip 2FA verification for up to 30 days (7 days for admins)</p>
+          </div>
+          <button type="button" id="removeAllTdBtn" class="sec-btn" style="display:none;color:#dc2626;">Remove all trusted devices</button>
+        </div>
+        <div id="trustedDevicesList" style="display:grid;gap:10px;margin-top:14px;"></div>
+      </div>
+
+      <!-- 3. Login History -->
+      <div class="sec-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div>
+            <h3 style="font-size:16px;font-weight:700;color:#0f172a;margin:0 0 4px;">Login History</h3>
+            <p style="font-size:13px;color:#64748b;margin:0;">View your recent login activity (auto-deleted after 90 days)</p>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="sec-btn hist-filter-btn" data-filter="all" style="padding:6px 12px;font-size:12px;background:#e0e7ff;color:#4f46e5;border-color:#4f46e5;">All</button>
+            <button type="button" class="sec-btn hist-filter-btn" data-filter="success" style="padding:6px 12px;font-size:12px;">Success</button>
+            <button type="button" class="sec-btn hist-filter-btn" data-filter="failed" style="padding:6px 12px;font-size:12px;">Failed</button>
+          </div>
+        </div>
+        <button type="button" id="viewHistoryBtn" class="sec-btn">🕒 View Login History</button>
+        <div id="historyList" style="display:grid;gap:8px;margin-top:14px;"></div>
+        <div id="historyPager" style="display:none;margin-top:12px;">
+          <button type="button" id="loadMoreHistBtn" class="sec-btn" style="width:100%;justify-content:center;">Load more</button>
+        </div>
+      </div>
+
+      <!-- 4. Security Preferences -->
+      <h3 style="font-size:17px;font-weight:800;color:#0f172a;margin:24px 0 12px;">Security Preferences</h3>
+      <div class="sec-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <strong style="font-size:14.5px;color:#0f172a;">Login Alerts</strong>
+          <div style="font-size:13px;color:#64748b;">Get notified when someone logs into your account</div>
+        </div>
+        <label class="sec-switch"><input type="checkbox" id="loginAlertsToggle" checked /><span class="sec-slider"></span></label>
+      </div>
+
+      <div class="sec-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <strong style="font-size:14.5px;color:#0f172a;">Suspicious Activity Alerts</strong>
+          <div style="font-size:13px;color:#64748b;">Receive alerts for unusual account activity</div>
+        </div>
+        <label class="sec-switch"><input type="checkbox" id="suspiciousAlertsToggle" checked /><span class="sec-slider"></span></label>
+      </div>
+
+      <button type="button" id="saveSecPrefsBtn" class="sec-primary-btn">💾 Save Security Settings</button>
+      <span id="secSaveMsg" style="margin-left:12px;font-size:13.5px;font-weight:700;"></span>
+    </div>
+  </main>
+
+  <!-- 2FA Setup Modal -->
+  <div class="sec-modal-backdrop" id="tfaModal">
+    <div class="sec-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="margin:0;font-size:18px;font-weight:800;">Setup Two-Factor Authentication</h3>
+        <button type="button" onclick="document.getElementById('tfaModal').classList.remove('open')" style="background:none;border:none;font-size:20px;cursor:pointer;">&times;</button>
+      </div>
+      <div id="tfaStep1">
+        <p style="font-size:13px;color:#475569;">Scan this QR code with Google Authenticator or enter the manual key:</p>
+        <div style="text-align:center;margin:12px 0;">
+          <img id="tfaQrImg" src="" alt="2FA QR Code" style="width:170px;height:170px;border:1px solid #e2e8f0;border-radius:8px;" />
+        </div>
+        <div style="background:#f8fafc;border:1px solid #cbd5e1;padding:8px 12px;border-radius:8px;font-family:monospace;font-size:13px;text-align:center;margin-bottom:14px;" id="tfaManualKey"></div>
+        <label class="ud-acc-label">ENTER 6-DIGIT CODE</label>
+        <input type="text" id="tfaVerifyCode" class="ud-acc-input" placeholder="123456" maxlength="6" />
+        <button type="button" id="confirm2faBtn" class="sec-primary-btn" style="width:100%;justify-content:center;margin-top:12px;">Verify &amp; Enable 2FA</button>
+        <div id="tfaErr" style="color:#dc2626;font-size:12.5px;font-weight:700;margin-top:8px;"></div>
+      </div>
+      <div id="tfaStep2" style="display:none;">
+        <p style="font-size:13.5px;color:#15803d;font-weight:700;">✓ 2FA Enabled! Save these 8 one-time backup codes:</p>
+        <div id="backupCodesBox" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f8fafc;padding:12px;border-radius:8px;font-family:monospace;font-size:13px;margin:12px 0;"></div>
+        <div style="display:flex;gap:10px;">
+          <button type="button" id="copyBackupBtn" class="sec-btn" style="flex:1;justify-content:center;">Copy Codes</button>
+          <button type="button" id="dlBackupBtn" class="sec-btn" style="flex:1;justify-content:center;">Download .txt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+    const token = localStorage.getItem('synstar_token');
+
+    let currentSetupToken = '';
+    let latestBackupCodes = [];
+
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    async function loadPreferences() {
+      try {
+        const res = await fetch(`${API_BASE}/security/preferences`, { headers: { Authorization: `Bearer ${token}` } });
+        if (!res.ok) return;
+        const d = await res.json();
+        document.getElementById('loginAlertsToggle').checked = d.loginAlerts !== false;
+        document.getElementById('suspiciousAlertsToggle').checked = d.suspiciousAlerts !== false;
+        const badge = document.getElementById('tfaStatusBadge');
+        if (d.twoFactorEnabled) {
+          badge.textContent = 'Enabled ✓';
+          badge.style.background = '#dcfce7';
+          badge.style.color = '#15803d';
+          document.getElementById('open2faBtn').style.display = 'none';
+          document.getElementById('disable2faBtn').style.display = 'inline-flex';
+        } else {
+          badge.textContent = 'Disabled';
+          badge.style.background = '#f1f5f9';
+          badge.style.color = '#475569';
+          document.getElementById('open2faBtn').style.display = 'inline-flex';
+          document.getElementById('disable2faBtn').style.display = 'none';
+        }
+      } catch (e) { console.error(e); }
+    }
+    loadPreferences();
+
+    document.getElementById('open2faBtn').addEventListener('click', async () => {
+      document.getElementById('tfaStep1').style.display = 'block';
+      document.getElementById('tfaStep2').style.display = 'none';
+      document.getElementById('tfaErr').textContent = '';
+      const res = await fetch(`${API_BASE}/security/2fa/setup`, { method: 'POST', headers: { Authorization: `Bearer ${token}` } });
+      const d = await res.json();
+      currentSetupToken = d.setupToken;
+      document.getElementById('tfaQrImg').src = d.qrUrl;
+      document.getElementById('tfaManualKey').textContent = d.manualKey;
+      document.getElementById('tfaModal').classList.add('open');
+    });
+
+    document.getElementById('confirm2faBtn').addEventListener('click', async () => {
+      const code = document.getElementById('tfaVerifyCode').value.trim();
+      const res = await fetch(`${API_BASE}/security/2fa/verify`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ code, setupToken: currentSetupToken })
+      });
+      const d = await res.json();
+      if (!res.ok) { document.getElementById('tfaErr').textContent = d.error || 'Invalid code'; return; }
+      latestBackupCodes = d.backupCodes || [];
+      document.getElementById('backupCodesBox').innerHTML = latestBackupCodes.map(c => `<div>${esc(c)}</div>`).join('');
+      document.getElementById('tfaStep1').style.display = 'none';
+      document.getElementById('tfaStep2').style.display = 'block';
+      loadPreferences();
+    });
+
+    document.getElementById('copyBackupBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(latestBackupCodes.join('\n'));
+      alert('Backup codes copied!');
+    });
+
+    document.getElementById('dlBackupBtn').addEventListener('click', () => {
+      const blob = new Blob([latestBackupCodes.join('\n')], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'synstar-2fa-backup-codes.txt';
+      a.click();
+    });
+
+    document.getElementById('disable2faBtn').addEventListener('click', async () => {
+      const password = prompt('Enter your account password to disable 2FA:');
+      if (!password) return;
+      const code = prompt('Enter your 6-digit Authenticator code:');
+      if (!code) return;
+      const res = await fetch(`${API_BASE}/security/2fa/disable`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ password, code })
+      });
+      const d = await res.json();
+      if (!res.ok) return alert(d.error || 'Failed to disable 2FA');
+      loadPreferences();
+    });
+
+    async function loadTrustedDevices() {
+      const res = await fetch(`${API_BASE}/security/trusted-devices`, { credentials: 'include', headers: { Authorization: `Bearer ${token}` } });
+      const list = res.ok ? await res.json() : [];
+      document.getElementById('removeAllTdBtn').style.display = list.length > 0 ? 'inline-flex' : 'none';
+      document.getElementById('trustedDevicesList').innerHTML = list.map(d => `
+        <div id="td-${esc(d._id)}" style="display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;gap:12px;flex-wrap:wrap;transition:opacity 0.25s,transform 0.25s;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:20px;">${deviceIcon(d.deviceName)}</span>
+            <div>
+              <strong style="font-size:13.5px;" title="${esc(d.browser || d.deviceName)}">${esc(d.deviceName)}</strong>
+              ${d.isCurrent ? '<span style="margin-left:8px;background:#e0e7ff;color:#4f46e5;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;">This device</span>' : ''}
+              <div style="font-size:12px;color:#64748b;">Last used: ${esc(formatFriendlyTime(d.lastUsedAt))} • Expires: ${new Date(d.expiresAt).toLocaleDateString()}</div>
+            </div>
+          </div>
+          <button type="button" class="sec-btn" style="padding:6px 12px;font-size:12px;color:#dc2626;" onclick="removeTrustedDevice('${esc(d._id)}')">Remove</button>
+        </div>
+      `).join('') || '<p style="font-size:13px;color:#64748b;">No trusted devices.</p>';
+    }
+    window.removeTrustedDevice = async (id) => {
+      if (!confirm('Remove this trusted device?')) return;
+      const el = document.getElementById('td-' + id);
+      if (el) { el.style.opacity = '0'; el.style.transform = 'translateX(20px)'; }
+      await fetch(`${API_BASE}/security/trusted-devices/${id}`, { method: 'DELETE', credentials: 'include', headers: { Authorization: `Bearer ${token}` } });
+      setTimeout(loadTrustedDevices, 250);
+    };
+    document.getElementById('removeAllTdBtn').addEventListener('click', async () => {
+      if (!confirm('Remove all trusted devices?')) return;
+      await fetch(`${API_BASE}/security/trusted-devices`, { method: 'DELETE', credentials: 'include', headers: { Authorization: `Bearer ${token}` } });
+      loadTrustedDevices();
+    });
+    loadTrustedDevices();
+
+    function formatFriendlyTime(dt) {
+      const d = new Date(dt);
+      const diff = Math.floor((Date.now() - d.getTime()) / 1000);
+      if (diff < 60) return 'Just now';
+      if (diff < 3600) { const m = Math.floor(diff / 60); return `${m} minute${m > 1 ? 's' : ''} ago`; }
+      const today = new Date();
+      const yest = new Date(today); yest.setDate(today.getDate() - 1);
+      const timeStr = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      if (d.toDateString() === today.toDateString()) return `Today, ${timeStr}`;
+      if (d.toDateString() === yest.toDateString()) return `Yesterday, ${timeStr}`;
+      return d.toLocaleDateString() + ', ' + timeStr;
+    }
+    function formatIp(ip) {
+      if (!ip || ip === '::1' || ip === '127.0.0.1' || ip === '::ffff:127.0.0.1') return 'Local network';
+      return ip;
+    }
+    function deviceIcon(name = '') {
+      if (/iPhone|Android|iPad/i.test(name)) return '📱';
+      return '💻';
+    }
+
+    async function loadSessions() {
+      const res = await fetch(`${API_BASE}/security/sessions`, { headers: { Authorization: `Bearer ${token}` } });
+      const list = res.ok ? await res.json() : [];
+      document.getElementById('logoutAllBtn').style.display = list.length > 1 ? 'inline-flex' : 'none';
+      document.getElementById('sessionsList').innerHTML = list.map(s => `
+        <div id="sess-${esc(s._id)}" style="display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;gap:12px;flex-wrap:wrap;transition:opacity 0.25s,transform 0.25s;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:20px;">${deviceIcon(s.device)}</span>
+            <div>
+              <strong style="font-size:13.5px;">${esc(s.device)}</strong>
+              ${s.isCurrent ? '<span style="margin-left:8px;background:#e0e7ff;color:#4f46e5;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;">This device</span>' : ''}
+              <div style="font-size:12px;color:#64748b;">IP: ${esc(formatIp(s.ip))} • Last active: ${esc(formatFriendlyTime(s.lastActiveAt))}</div>
+            </div>
+          </div>
+          ${!s.isCurrent ? `<button type="button" class="sec-btn" style="padding:6px 12px;font-size:12px;color:#dc2626;" onclick="revokeSession('${esc(s._id)}')">Log out</button>` : ''}
+        </div>
+      `).join('') || '<p style="font-size:13px;color:#64748b;">No active sessions found.</p>';
+    }
+    window.revokeSession = async (id) => {
+      const el = document.getElementById('sess-' + id);
+      if (el) { el.style.opacity = '0'; el.style.transform = 'translateX(20px)'; }
+      await fetch(`${API_BASE}/security/sessions/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+      setTimeout(loadSessions, 250);
+    };
+    document.getElementById('viewSessionsBtn').addEventListener('click', loadSessions);
+    document.getElementById('logoutAllBtn').addEventListener('click', async () => {
+      if (!confirm('Log out all other devices?')) return;
+      await fetch(`${API_BASE}/security/sessions`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+      loadSessions();
+    });
+
+    let histPage = 1;
+    let histFilter = 'all';
+    async function loadHistory(page = 1, append = false) {
+      histPage = page;
+      const res = await fetch(`${API_BASE}/security/login-history?page=${page}&limit=5&filter=${histFilter}`, { headers: { Authorization: `Bearer ${token}` } });
+      const d = res.ok ? await res.json() : { events: [], pages: 1 };
+      const html = d.events.map(ev => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:16px;">${deviceIcon(ev.device)}</span>
+            <div>
+              <span style="font-weight:700;color:${ev.success ? '#16a34a' : '#dc2626'};">${ev.success ? '✓ Success' : '✕ Failed'}</span>
+              <span style="font-size:13px;font-weight:600;color:#0f172a;margin-left:8px;">${esc(ev.device)}</span>
+              ${ev.reason ? `<span style="margin-left:8px;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:${ev.success ? '#e0e7ff' : '#fee2e2'};color:${ev.success ? '#4f46e5' : '#dc2626'};">${esc(ev.reason)}</span>` : ''}
+              <div style="font-size:11.5px;color:#64748b;">IP: ${esc(formatIp(ev.ip))} • ${esc(formatFriendlyTime(ev.createdAt))}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      const listEl = document.getElementById('historyList');
+      if (append) listEl.insertAdjacentHTML('beforeend', html);
+      else listEl.innerHTML = html || '<p style="font-size:13px;color:#64748b;">No login history yet.</p>';
+
+      const pager = document.getElementById('historyPager');
+      pager.style.display = page < d.pages ? 'block' : 'none';
+    }
+    document.querySelectorAll('.hist-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.hist-filter-btn').forEach(b => { b.style.background = '#f1f5f9'; b.style.color = '#0f172a'; b.style.borderColor = '#cbd5e1'; });
+        btn.style.background = '#e0e7ff'; btn.style.color = '#4f46e5'; btn.style.borderColor = '#4f46e5';
+        histFilter = btn.dataset.filter;
+        loadHistory(1, false);
+      });
+    });
+    document.getElementById('loadMoreHistBtn').addEventListener('click', () => loadHistory(histPage + 1, true));
+    document.getElementById('viewHistoryBtn').addEventListener('click', () => loadHistory(1, false));
+
+    document.getElementById('saveSecPrefsBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('saveSecPrefsBtn');
+      const msg = document.getElementById('secSaveMsg');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        const res = await fetch(`${API_BASE}/security/preferences`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({
+            loginAlerts: document.getElementById('loginAlertsToggle').checked,
+            suspiciousAlerts: document.getElementById('suspiciousAlertsToggle').checked
+          })
+        });
+        if (!res.ok) throw new Error('Failed to save');
+        msg.style.color = '#16a34a';
+        msg.textContent = '✓ Security settings saved!';
+      } catch (e) {
+        msg.style.color = '#dc2626';
+        msg.textContent = e.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 Save Security Settings';
+      }
+    });
+  </script>
+</body>
+</html>

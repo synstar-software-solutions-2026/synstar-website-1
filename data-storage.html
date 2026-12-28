@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data &amp; Storage | Syn Star Staffing</title>
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    @keyframes udTopbarWave {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .ud-acc-topbar-card {
+      max-width: 960px;
+      margin: 16px auto 0;
+      padding: 12px 22px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(120deg, rgba(15, 23, 42, 0.52), rgba(79, 70, 229, 0.42), rgba(37, 99, 235, 0.45), rgba(15, 23, 42, 0.52));
+      background-size: 250% 250%;
+      animation: udTopbarWave 8s ease-in-out infinite;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    }
+    .ds-card {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .ds-card-danger {
+      background: rgba(254, 242, 242, 0.85);
+      border: 1px solid #fecaca;
+    }
+    .ds-action-btn {
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ds-danger-btn {
+      background: transparent;
+      color: #dc2626;
+      border: 1.5px solid #dc2626;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ds-danger-btn:hover { background: #dc2626; color: #ffffff; }
+  </style>
+  <meta name="robots" content="noindex, follow" />
+</head>
+<body class="ud-body">
+  <div class="ud-bg-video-wrap" aria-hidden="true">
+    <video autoplay muted loop playsinline>
+      <source src="videos/dashboard-bg.mp4" type="video/mp4" />
+    </video>
+  </div>
+
+  <header class="ud-acc-topbar-card">
+    <a href="index.html" style="display:flex;align-items:center;gap:10px;color:#ffffff;font-weight:800;font-size:17px;text-decoration:none;">
+      <img src="images/synstar-logo.jpg" alt="Syn Star" style="height:34px;border-radius:6px;" />
+      <span>Syn Star</span>
+    </a>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <a href="account-settings.html" class="ds-btn ds-btn-ghost" style="color:#ffffff;border-color:rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);font-weight:700;">← Account Settings</a>
+      <a href="user-dashboard.html" class="ds-btn ds-btn-ghost" style="color:#ffffff;border-color:rgba(255,255,255,0.35);background:rgba(255,255,255,0.12);font-weight:700;">Dashboard</a>
+    </div>
+  </header>
+
+  <main style="max-width:860px;margin:28px auto;padding:0 16px 60px;">
+    <div class="ud-glass-panel" style="padding:28px;">
+      <h1 style="font-size:24px;font-weight:800;color:#0f172a;margin-bottom:4px;">Data &amp; Storage</h1>
+      <p style="font-size:13.5px;color:#64748b;margin-bottom:22px;">Manage your cached data, browsing history, data export, and account deletion</p>
+
+      <!-- 1. Clear Cache -->
+      <div class="ds-card">
+        <h3 style="font-size:16px;font-weight:700;color:#0f172a;margin:0 0 4px;">🧹 Clear Cache</h3>
+        <p style="font-size:13px;color:#64748b;margin:0 0 12px;">Clear cached job lists, drafts, and browser cache without logging you out.</p>
+        <button type="button" id="clearCacheBtn" class="ds-action-btn">Clear Cache</button>
+        <span id="cacheStatusMsg" style="margin-left:12px;font-size:13px;font-weight:700;color:#16a34a;"></span>
+      </div>
+
+      <!-- 2. Browsing History -->
+      <div class="ds-card" id="historyCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h3 style="font-size:16px;font-weight:700;color:#0f172a;margin:0 0 4px;">🕒 Delete Browsing History</h3>
+            <p style="font-size:13px;color:#64748b;margin:0;">Remove your job search and browsing history (auto-deleted after 90 days).</p>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#334155;cursor:pointer;">
+            <input type="checkbox" id="pauseHistoryCb" /> Pause history
+          </label>
+        </div>
+        <div style="margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" id="deleteHistoryBtn" class="ds-action-btn">Delete History</button>
+          <span id="historyStatusMsg" style="font-size:13px;font-weight:700;color:#16a34a;"></span>
+        </div>
+      </div>
+
+      <!-- 3. Download Your Data -->
+      <div class="ds-card" id="exportCard">
+        <h3 style="font-size:16px;font-weight:700;color:#0f172a;margin:0 0 4px;">📦 Download Your Data</h3>
+        <p style="font-size:13px;color:#64748b;margin:0 0 12px;">Export your profile, applications, and history (max 3 exports/day).</p>
+        <button type="button" id="downloadDataBtn" class="ds-action-btn">Download Data</button>
+        <span id="exportStatusMsg" style="margin-left:12px;font-size:13px;font-weight:700;"></span>
+      </div>
+
+      <!-- 4. Danger Zone: Delete Account -->
+      <div class="ds-card ds-card-danger" id="deleteCard">
+        <h3 style="font-size:16px;font-weight:700;color:#dc2626;margin:0 0 4px;">⚠ Danger Zone — Delete Account</h3>
+        <p style="font-size:13px;color:#7f1d1d;margin:0 0 12px;">Schedule your account for permanent deletion with a 14-day grace period.</p>
+        <button type="button" id="deleteAccountBtn" class="ds-danger-btn">🗑 Delete Account</button>
+        <span id="deleteStatusMsg" style="margin-left:12px;font-size:13px;font-weight:700;color:#dc2626;"></span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+    const token = localStorage.getItem('synstar_token');
+
+    // Step 1: Clear Cache (preserves auth keys)
+    const KEEP_KEYS = new Set(['synstar_token', 'synstar_user', 'synstar_user_role', 'synstar_user_email', 'synstar_login_time']);
+    document.getElementById('clearCacheBtn').addEventListener('click', async () => {
+      if (!confirm('Clear cached data? You will stay logged in.')) return;
+      let beforeUsage = 0;
+      try {
+        if (navigator.storage?.estimate) {
+          const est = await navigator.storage.estimate();
+          beforeUsage = est.usage || 0;
+        }
+      } catch {}
+
+      Object.keys(localStorage).forEach(k => {
+        if (!KEEP_KEYS.has(k) && !k.startsWith('synstar_login_time_')) localStorage.removeItem(k);
+      });
+      sessionStorage.clear();
+      if ('caches' in window) {
+        const names = await caches.keys();
+        await Promise.all(names.map(n => caches.delete(n)));
+      }
+
+      let freedText = 'Cache cleared!';
+      try {
+        if (navigator.storage?.estimate) {
+          const est2 = await navigator.storage.estimate();
+          const freedKB = Math.max(0, Math.round((beforeUsage - (est2.usage || 0)) / 1024));
+          freedText = `✓ Cache cleared! (~${freedKB} KB freed, still logged in)`;
+        }
+      } catch {}
+      document.getElementById('cacheStatusMsg').textContent = freedText;
+    });
+
+    // Step 2: Browsing History
+    async function loadStorageInfo() {
+      try {
+        const res = await fetch(`${API_BASE}/settings/storage-info`, { headers: { Authorization: `Bearer ${token}` } });
+        if (res.ok) {
+          const d = await res.json();
+          document.getElementById('pauseHistoryCb').checked = !!d.historyPaused;
+        }
+      } catch {}
+    }
+    loadStorageInfo();
+
+    document.getElementById('pauseHistoryCb').addEventListener('change', async (e) => {
+      await fetch(`${API_BASE}/settings/history-pause`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ paused: e.target.checked })
+      });
+      document.getElementById('historyStatusMsg').textContent = e.target.checked ? 'History paused' : 'History resumed';
+    });
+
+    document.getElementById('deleteHistoryBtn').addEventListener('click', async () => {
+      const choice = prompt('Delete history for:\n1 = Last hour\n2 = Last 24 hours\n3 = Last 7 days\n4 = All time\nEnter 1, 2, 3, or 4:', '4');
+      const map = { '1': '1h', '2': '24h', '3': '7d', '4': 'all' };
+      const range = map[choice];
+      if (!range) return;
+      const res = await fetch(`${API_BASE}/settings/history`, {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ range })
+      });
+      const d = await res.json();
+      if (res.ok) document.getElementById('historyStatusMsg').textContent = `✓ Removed ${d.deletedCount} item(s).`;
+    });
+
+    // Step 3: Download Data
+    document.getElementById('downloadDataBtn').addEventListener('click', async () => {
+      const msg = document.getElementById('exportStatusMsg');
+      const password = prompt('Re-enter your password to export your data:');
+      if (!password) return;
+      const twoFactorCode = prompt('If 2FA is enabled, enter your 6-digit code (otherwise leave blank):') || '';
+      msg.style.color = '#4f46e5';
+      msg.textContent = 'Generating export...';
+      try {
+        const res = await fetch(`${API_BASE}/settings/export`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ password, twoFactorCode })
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || d.message || 'Export failed');
+        msg.style.color = '#16a34a';
+        msg.textContent = '✓ Export ready! Downloading...';
+        window.location.href = `http://localhost:5000${d.downloadUrl}`;
+      } catch (e) {
+        msg.style.color = '#dc2626';
+        msg.textContent = e.message;
+      }
+    });
+
+    // Step 4: Delete Account (14-day grace period)
+    document.getElementById('deleteAccountBtn').addEventListener('click', async () => {
+      if (!confirm('WARNING: This will schedule your profile, resume, applications, history, sessions, and trusted devices for permanent deletion in 14 days.\n\nTip: Use "Download Data" first if you want a copy.\n\nContinue?')) return;
+      const confirmText = prompt('Type DELETE in capital letters to confirm:');
+      if (confirmText !== 'DELETE') return;
+      const password = prompt('Enter your password:');
+      if (!password) return;
+      const twoFactorCode = prompt('If 2FA is enabled, enter your 6-digit code (otherwise leave blank):') || '';
+      const msg = document.getElementById('deleteStatusMsg');
+      try {
+        const res = await fetch(`${API_BASE}/settings/delete-account`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ confirmText, password, twoFactorCode })
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || 'Deletion failed');
+        localStorage.removeItem('synstar_token');
+        localStorage.removeItem('synstar_user');
+        alert(`Account scheduled for deletion on ${new Date(d.scheduledFor).toDateString()}. You have been logged out.`);
+        window.location.href = 'login.html';
+      } catch (e) {
+        msg.textContent = e.message;
+      }
+    });
+  </script>
+</body>
+</html>

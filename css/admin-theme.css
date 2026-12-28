@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root,
+[data-adm-theme="slate"] {
+  --adm-bg: #F1F5F9;
+  --adm-surface: #FFFFFF;
+  --adm-surface-2: #F8FAFC;
+  --adm-border: #E2E8F0;
+  --adm-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --adm-sidebar: #0B1E46;
+  --adm-sidebar-text: #E2E8F0;
+  --adm-sidebar-active-bg: #2563EB;
+  --adm-sidebar-active-text: #FFFFFF;
+  --adm-primary: #2563EB;
+  --adm-primary-hover: #1D4ED8;
+  --adm-primary-text: #FFFFFF;
+  --adm-heading: #0F172A;
+  --adm-text: #334155;
+  --adm-muted: #64748B;
+  --adm-link: #2563EB;
+}
+
+.st-pending { color: #B45309; background: #FEF3C7; }
+.st-reviewed { color: #1D4ED8; background: #DBEAFE; }
+.st-shortlisted { color: #6D28D9; background: #EDE9FE; }
+.st-selected, .st-approved, .st-open { color: #15803D; background: #DCFCE7; }
+.st-rejected, .st-cancelled { color: #B91C1C; background: #FEE2E2; }
+.st-new { color: #1E3A8A; background: #DBEAFE; }
+.st-closed { color: #475569; background: #E2E8F0; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  font-size: 14px;
+  font-weight: 400;
+  background: var(--adm-bg) !important;
+  color: var(--adm-text) !important;
+  line-height: 1.5;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url('../images/admin-bg-logo.jpg') center center / 420px no-repeat;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.adm-main {
+  position: relative;
+  z-index: 1;
+}
+
+.adm-topbar {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid var(--adm-border) !important;
+  border-radius: 14px !important;
+  padding: 14px 18px !important;
+  box-shadow: var(--adm-shadow) !important;
+  color: #0F172A !important;
+}
+
+.adm-topbar *,
+.adm-panel td,
+.adm-panel th,
+.adm-panel strong,
+.adm-panel span,
+.adm-stat-card div {
+  color: #0F172A !important;
+}
+
+.adm-btn,
+.adm-btn-danger {
+  color: #FFFFFF !important;
+}
+
+.adm-section > h1,
+.adm-section > h2,
+.adm-section > div:first-child h2 {
+  color: #FFFFFF !important;
+}
+
+h1, h2 {
+  font-weight: 600 !important;
+  font-size: 24px !important;
+  color: var(--adm-heading) !important;
+}
+
+h3, h4, .adm-stat-val {
+  font-weight: 600 !important;
+  color: var(--adm-heading) !important;
+}
+
+.adm-sidebar {
+  background: var(--adm-sidebar) !important;
+  color: var(--adm-sidebar-text) !important;
+  border-right: none !important;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+.adm-nav-btn {
+  color: var(--adm-sidebar-text) !important;
+  border-radius: 8px !important;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.adm-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.adm-nav-btn.active {
+  background: var(--adm-sidebar-active-bg) !important;
+  color: var(--adm-sidebar-active-text) !important;
+  font-weight: 600;
+}
+
+.adm-panel,
+.adm-stat-card,
+.adm-cand-card,
+.adm-topbar-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--adm-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--adm-shadow) !important;
+  color: #0F172A !important;
+  animation: none !important;
+}
+
+.adm-btn {
+  background: var(--adm-primary);
+  color: var(--adm-primary-text);
+  border-radius: 10px !important;
+  border: none !important;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+  cursor: pointer;
+  animation: none !important;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.adm-btn:hover {
+  background: var(--adm-primary-hover);
+}
+
+.adm-btn-danger {
+  background: #DC2626 !important;
+  color: #FFFFFF !important;
+}
+
+.adm-btn-danger:hover {
+  background: #B91C1C !important;
+}
+
+.adm-search,
+select.adm-search,
+input.adm-search {
+  background: var(--adm-surface) !important;
+  border: 1px solid var(--adm-border) !important;
+  color: var(--adm-text) !important;
+  border-radius: 6px !important;
+  padding: 8px 12px;
+}
+
+.adm-search:focus {
+  outline: 2px solid var(--adm-primary);
+  outline-offset: 1px;
+}
+
+table th {
+  background: #F8FAFC;
+  color: #475569 !important;
+  font-weight: 600;
+  font-size: 12px;
+  border-bottom: 1px solid var(--adm-border);
+}
+
+table tbody tr:hover {
+  background: #F8FAFC;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

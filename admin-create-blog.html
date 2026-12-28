@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Create Blog | Syn Star Admin</title>
+  <link rel="stylesheet" href="css/admin-theme.css" />
+  <style>
+    html, body {
+      background: linear-gradient(145deg, #09090b 0%, #240408 55%, #09090b 100%) !important;
+      color: #ffffff !important;
+    }
+    .cj-wrap { max-width: 1100px; margin: 28px auto; padding: 0 16px 60px; }
+    .cj-card {
+      background: linear-gradient(135deg, #090d1a 0%, #172554 55%, #09090b 100%) !important;
+      border: 1px solid rgba(59, 130, 246, 0.35) !important;
+      border-radius: 18px !important;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .cj-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .cj-lbl { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; margin: 12px 0 6px; color: #ffffff !important; }
+    .cj-inp, .editor-box {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08); color: #ffffff; font-size: 13.5px;
+    }
+    .editor-box { min-height: 220px; overflow-y: auto; line-height: 1.7; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .toolbar button {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.1); color: #ffffff; cursor: pointer; font-weight: 700; font-size: 12px;
+    }
+    @media (max-width: 768px) { .cj-row-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="cj-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h1 style="margin:0;font-size:22px;font-weight:800;">Create / Edit Blog Post</h1>
+        <div style="font-size:12.5px;opacity:0.75;margin-top:4px;">Dashboard / Blogs / Editor</div>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <a href="admin-blogs.html" class="adm-btn" style="text-decoration:none;padding:9px 16px;">Manage Blogs</a>
+        <a href="admin-dashboard.html" class="adm-btn" style="text-decoration:none;padding:9px 16px;">&larr; Dashboard</a>
+      </div>
+    </div>
+
+    <form id="blogForm" class="cj-card">
+      <div class="cj-row-2">
+        <div>
+          <label class="cj-lbl">Title *</label>
+          <input type="text" id="bTitle" class="cj-inp" required placeholder="e.g. Top IT Hiring Trends in Chennai" />
+        </div>
+        <div>
+          <label class="cj-lbl">Slug (auto-generated, editable)</label>
+          <input type="text" id="bSlug" class="cj-inp" placeholder="top-it-hiring-trends-in-chennai" />
+        </div>
+      </div>
+
+      <div class="cj-row-2">
+        <div>
+          <label class="cj-lbl">Category</label>
+          <input type="text" id="bCategory" class="cj-inp" value="Recruitment" />
+        </div>
+        <div>
+          <label class="cj-lbl">Author</label>
+          <input type="text" id="bAuthor" class="cj-inp" value="Syn Star Editorial" />
+        </div>
+      </div>
+
+      <label class="cj-lbl">Excerpt (Short Summary)</label>
+      <textarea id="bExcerpt" class="cj-inp" rows="2" placeholder="Short summary for blog cards..."></textarea>
+
+      <label class="cj-lbl">Content *</label>
+      <div class="toolbar">
+        <button type="button" onclick="fmt('formatBlock','h2')">H2</button>
+        <button type="button" onclick="fmt('formatBlock','h3')">H3</button>
+        <button type="button" onclick="fmt('bold')">Bold</button>
+        <button type="button" onclick="fmt('insertUnorderedList')">List</button>
+        <button type="button" onclick="addLink()">Link</button>
+        <button type="button" onclick="addTable()">Table</button>
+      </div>
+      <div id="bContent" class="editor-box" contenteditable="true"></div>
+
+      <div class="cj-row-2">
+        <div>
+          <label class="cj-lbl">Featured Image (Max 200 KB)</label>
+          <input type="file" id="bImgFile" class="cj-inp" accept="image/*" />
+        </div>
+        <div>
+          <label class="cj-lbl">Image Alt Text</label>
+          <input type="text" id="bImgAlt" class="cj-inp" placeholder="Describe the image for SEO" />
+        </div>
+      </div>
+
+      <div class="cj-row-2">
+        <div>
+          <label class="cj-lbl">Meta Title (<span id="mtCount">0</span>/60)</label>
+          <input type="text" id="bMetaTitle" class="cj-inp" maxlength="60" />
+        </div>
+        <div>
+          <label class="cj-lbl">Meta Description (<span id="mdCount">0</span>/160)</label>
+          <input type="text" id="bMetaDesc" class="cj-inp" maxlength="160" />
+        </div>
+      </div>
+
+      <label class="cj-lbl">Optional FAQ Items</label>
+      <div id="faqRows"></div>
+      <button type="button" onclick="addFaqRow()" style="margin-top:8px;padding:7px 14px;border-radius:8px;border:1px solid #3b82f6;background:transparent;color:#fff;cursor:pointer;">+ Add FAQ</button>
+
+      <div class="cj-row-2" style="margin-top:16px;align-items:end;">
+        <div>
+          <label class="cj-lbl">Status</label>
+          <select id="bStatus" class="cj-inp">
+            <option value="draft">Draft</option>
+            <option value="published">Publish</option>
+          </select>
+        </div>
+        <div>
+          <button type="submit" style="width:100%;padding:12px;border-radius:10px;border:none;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;">Save Blog Post</button>
+        </div>
+      </div>
+      <div id="blogMsg" style="margin-top:12px;font-weight:700;"></div>
+    </form>
+  </div>
+
+  <script>
+    const token = localStorage.getItem('synstar_admin_token') || localStorage.getItem('synstar_token');
+    if (!token) window.location.replace('admin-login.html');
+
+    let featuredImageData = '';
+    const params = new URLSearchParams(window.location.search);
+    const editId = params.get('id');
+    let slugEdited = false;
+
+    function fmt(cmd, val) { document.execCommand(cmd, false, val || null); }
+    function addLink() { const u = prompt('Enter URL:'); if (u) document.execCommand('createLink', false, u); }
+    function addTable() {
+      document.execCommand('insertHTML', false, '<table border="1" style="width:100%;border-collapse:collapse;margin:10px 0;"><tr><th>Header 1</th><th>Header 2</th></tr><tr><td>Data 1</td><td>Data 2</td></tr></table>');
+    }
+    window.addFaqRow = function(q = '', a = '') {
+      const row = document.createElement('div');
+      row.className = 'cj-row-2';
+      row.style.marginTop = '8px';
+      row.innerHTML = `<input type="text" class="cj-inp faq-q" placeholder="Question" value="${q.replace(/"/g, '&quot;')}" /><div style="display:flex;gap:8px;"><input type="text" class="cj-inp faq-a" placeholder="Answer" value="${a.replace(/"/g, '&quot;')}" /><button type="button" onclick="this.parentElement.parentElement.remove()" style="padding:0 12px;border-radius:8px;border:none;background:#dc2626;color:#fff;cursor:pointer;">&times;</button></div>`;
+      document.getElementById('faqRows').appendChild(row);
+    };
+
+    document.getElementById('bSlug').addEventListener('input', () => { slugEdited = true; });
+    document.getElementById('bTitle').addEventListener('input', (e) => {
+      if (!editId && !slugEdited) {
+        document.getElementById('bSlug').value = e.target.value.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
+      }
+    });
+    document.getElementById('bMetaTitle').addEventListener('input', (e) => { document.getElementById('mtCount').textContent = e.target.value.length; });
+    document.getElementById('bMetaDesc').addEventListener('input', (e) => { document.getElementById('mdCount').textContent = e.target.value.length; });
+
+    document.getElementById('bImgFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 204800) { alert('Image must be under 200 KB'); e.target.value = ''; return; }
+      const r = new FileReader();
+      r.onload = () => { featuredImageData = r.result; };
+      r.readAsDataURL(file);
+    });
+
+    if (editId) {
+      fetch('/api/admin/blogs/' + editId, { headers: { Authorization: 'Bearer ' + token } })
+        .then(r => r.json())
+        .then(b => {
+          document.getElementById('bTitle').value = b.title || '';
+          document.getElementById('bSlug').value = b.slug || '';
+          document.getElementById('bCategory').value = b.category || '';
+          document.getElementById('bAuthor').value = b.author || '';
+          document.getElementById('bExcerpt').value = b.excerpt || '';
+          document.getElementById('bContent').innerHTML = b.content || '';
+          document.getElementById('bImgAlt').value = b.imageAlt || '';
+          document.getElementById('bMetaTitle').value = b.metaTitle || '';
+          document.getElementById('bMetaDesc').value = b.metaDescription || '';
+          document.getElementById('mtCount').textContent = (b.metaTitle || '').length;
+          document.getElementById('mdCount').textContent = (b.metaDescription || '').length;
+          document.getElementById('bStatus').value = b.status || 'draft';
+          featuredImageData = b.featuredImage || '';
+          (b.faqs || []).forEach(f => addFaqRow(f.question, f.answer));
+        });
+    }
+
+    document.getElementById('blogForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const faqs = Array.from(document.querySelectorAll('#faqRows > div')).map(row => ({
+        question: row.querySelector('.faq-q').value.trim(),
+        answer: row.querySelector('.faq-a').value.trim()
+      })).filter(f => f.question && f.answer);
+
+      const payload = {
+        title: document.getElementById('bTitle').value,
+        slug: document.getElementById('bSlug').value,
+        category: document.getElementById('bCategory').value,
+        author: document.getElementById('bAuthor').value,
+        excerpt: document.getElementById('bExcerpt').value,
+        content: document.getElementById('bContent').innerHTML,
+        featuredImage: featuredImageData,
+        imageAlt: document.getElementById('bImgAlt').value,
+        metaTitle: document.getElementById('bMetaTitle').value,
+        metaDescription: document.getElementById('bMetaDesc').value,
+        faqs,
+        status: document.getElementById('bStatus').value
+      };
+
+      const res = await fetch(editId ? '/api/admin/blogs/' + editId : '/api/admin/blogs', {
+        method: editId ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      const msg = document.getElementById('blogMsg');
+      if (res.ok) {
+        msg.style.color = '#4ade80';
+        msg.textContent = 'Blog saved successfully! Slug: /blog/' + data.slug;
+      } else {
+        msg.style.color = '#f87171';
+        msg.textContent = data.error || 'Error saving blog';
+      }
+    });
+  </script>
+</body>
+</html>
