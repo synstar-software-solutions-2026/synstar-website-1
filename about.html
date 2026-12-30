@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -659,7 +659,7 @@
     }
 
     // Load saved feedbacks from MongoDB
-    fetch('http://localhost:5000/api/feedbacks')
+    fetch('https://synstar-backend.onrender.com/api/feedbacks')
       .then(r => r.json())
       .then(list => {
         if (Array.isArray(list) && list.length) {
@@ -683,7 +683,7 @@
         const message = document.getElementById('fbMsg').value.trim();
 
         try {
-          const res = await fetch('http://localhost:5000/api/inquiries', {
+          const res = await fetch('https://synstar-backend.onrender.com/api/inquiries', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name, email, phone, service, rating, message, source: 'feedback' })

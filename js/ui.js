@@ -1,4 +1,4 @@
-/* =====================================================
+﻿/* =====================================================
    SYN STAR SHARED UI & ANIMATION SCRIPT (Phase 1)
    ===================================================== */
 (function () {
@@ -152,7 +152,7 @@
             setTimeout(() => input.focus(), 50);
             if (!cachedJobs) {
                 try {
-                    const res = await fetch('http://localhost:5000/api/jobs');
+                    const res = await fetch('https://synstar-backend.onrender.com/api/jobs');
                     const data = await res.json();
                     cachedJobs = Array.isArray(data) ? data : (data.jobs || []);
                 } catch (err) {

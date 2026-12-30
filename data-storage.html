@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -132,7 +132,7 @@
   </main>
 
   <script>
-    const API_BASE = 'http://localhost:5000/api';
+    const API_BASE = 'https://synstar-backend.onrender.com/api';
     const token = localStorage.getItem('synstar_token');
 
     // Step 1: Clear Cache (preserves auth keys)
@@ -220,7 +220,7 @@
         if (!res.ok) throw new Error(d.error || d.message || 'Export failed');
         msg.style.color = '#16a34a';
         msg.textContent = '✓ Export ready! Downloading...';
-        window.location.href = `http://localhost:5000${d.downloadUrl}`;
+        window.location.href = `https://synstar-backend.onrender.com${d.downloadUrl}`;
       } catch (e) {
         msg.style.color = '#dc2626';
         msg.textContent = e.message;

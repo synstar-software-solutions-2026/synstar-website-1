@@ -1,5 +1,5 @@
-(function () {
-  const API_BASE = 'http://localhost:5000/api/auth';
+﻿(function () {
+  const API_BASE = 'https://synstar-backend.onrender.com/api/auth';
 
   const loginForm = document.getElementById('loginFormPanel');
   const registerForm = document.getElementById('registerFormPanel');

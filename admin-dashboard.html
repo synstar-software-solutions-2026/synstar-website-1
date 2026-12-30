@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <script>
@@ -355,7 +355,7 @@
           try {
             const t = localStorage.getItem('synstar_admin_token');
             if (!t) throw new Error('No admin token');
-            const r = await fetch('http://localhost:5000/api/admin/storage-info', { headers: { Authorization: 'Bearer ' + t } });
+            const r = await fetch('https://synstar-backend.onrender.com/api/admin/storage-info', { headers: { Authorization: 'Bearer ' + t } });
             if (!r.ok) throw new Error('HTTP ' + r.status);
             const d = await r.json();
             if (txt) txt.textContent = `${d.totalSizeMB} MB / ${d.limitMB} MB (${d.percentUsed}%)`;
@@ -712,7 +712,7 @@
 
       <script>
         (function () {
-          const API_BASE = 'http://localhost:5000/api/admin/email-config';
+          const API_BASE = 'https://synstar-backend.onrender.com/api/admin/email-config';
           const getToken = () => localStorage.getItem('synstar_admin_token') || '';
           const listView = document.getElementById('emailConfigListView');
           const formView = document.getElementById('emailConfigFormView');
@@ -943,7 +943,7 @@
 
       <script>
         (function () {
-          const API_BASE = 'http://localhost:5000/api/admin/reports';
+          const API_BASE = 'https://synstar-backend.onrender.com/api/admin/reports';
           const getToken = () => localStorage.getItem('synstar_admin_token') || '';
           let sortOrder = 'desc';
           let summaryData = {};
@@ -1368,7 +1368,7 @@
   </div>
 
   <script>
-    const API_BASE = 'http://localhost:5000';
+    const API_BASE = 'https://synstar-backend.onrender.com';
     const token = localStorage.getItem('synstar_admin_token');
     if (!token) window.location.href = 'admin-login.html';
 

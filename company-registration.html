@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -273,7 +273,7 @@
         regStatus.style.color = '#4f46e5';
         regStatus.textContent = 'Submitting registration...';
         try {
-          const res = await fetch('http://localhost:5000/api/company-register', {
+          const res = await fetch('https://synstar-backend.onrender.com/api/company-register', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
