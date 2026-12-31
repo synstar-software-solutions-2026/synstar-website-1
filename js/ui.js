@@ -45,6 +45,13 @@
   backBtn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
+  });
 })();
 
 /* Scroll-reveal for photos & content */
@@ -67,6 +74,13 @@
     });
   }, { threshold: 0.06 });
   targets.forEach(el => io.observe(el));
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
+  });
 })();
 
 // Global Navbar Search Jobs Modal
@@ -189,6 +203,13 @@
     } else {
         initJobSearchModal();
     }
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
+  });
 })();
 
 // Reusable CompanyMascot Component (Page-Specific Placement, Brand Colors & Animations)
@@ -496,6 +517,13 @@
         }
     `;
     document.head.appendChild(style);
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
+  });
 })();
 
 // Global Navbar Account Dropdown (Hi <Name>, Login / Logout)
@@ -582,6 +610,13 @@
     } else {
         initAccountDropdown();
     }
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
+  });
 })();
 
 
@@ -647,6 +682,13 @@
       window.location.href = href;
     }, 460);
   });
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
+  });
 })();
 
 
@@ -678,6 +720,13 @@
   sections.forEach((sec, idx) => {
     if (idx > 0) observer.observe(sec);
   });
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
+  });
 })();
 
 
@@ -688,6 +737,13 @@
     if (a.textContent.includes('Services')) {
       a.innerHTML = 'Services';
     }
+  });
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
   });
 })();
 (function () {
@@ -712,6 +768,13 @@
   const style = document.createElement('style');
   style.textContent = '@keyframes whyLetterIn { to { opacity: 1; transform: translateY(0); } }';
   document.head.appendChild(style);
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
+  });
 })();
 
 
@@ -724,6 +787,13 @@
   brand.className = 'syn-giant-footer-brand';
   brand.innerHTML = 'SYN STAR<sup>&reg;</sup>';
   footer.parentNode.insertBefore(brand, footer);
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
+  });
 })();
 
 
@@ -776,6 +846,13 @@
   modal.addEventListener('click', (e) => {
     if (e.target === modal) modal.classList.remove('open', 'show');
   });
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
+  });
 })();
 
 
@@ -794,6 +871,13 @@
         window.location.href = 'login.html';
       }
     }
+  });
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
   });
 })();
 
@@ -853,6 +937,13 @@
   }
 
   partnersSection.appendChild(createTrainMarquee(logos));
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
+  });
 })();
 
 
@@ -879,5 +970,12 @@
         window.location.href = 'login.html';
       }
     }
+  });
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving', 'page-leaving');
+    document.querySelectorAll('.page-transition-overlay, .page-transition, .split-transition').forEach((el) => {
+      el.classList.remove('active', 'is-active', 'show');
+      el.style.display = 'none';
+    });
   });
 })();
