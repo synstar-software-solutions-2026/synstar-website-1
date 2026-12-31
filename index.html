@@ -48,9 +48,7 @@
 <body>
   <script>
     (function () {
-      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-      var isReload = nav ? nav.type === 'reload' : (performance.navigation && performance.navigation.type === 1);
-      if (isReload || sessionStorage.getItem('brixx_intro_seen') !== '1') {
+      if (sessionStorage.getItem('introSeen') !== '1') {
         window.location.replace('intro.html');
       }
     })();

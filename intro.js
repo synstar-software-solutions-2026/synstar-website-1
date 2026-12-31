@@ -57,10 +57,10 @@ const STAGES = [
   function goHome() {
     if (exiting) return;
     exiting = true;
-    sessionStorage.setItem('brixx_intro_seen', '1');
+    sessionStorage.setItem('introSeen', '1');
     stageEl.classList.add('exiting');
     setTimeout(() => {
-      window.location.href = 'index.html';
+      window.location.replace('index.html');
     }, TIMING.exitDurationMs);
   }
 
