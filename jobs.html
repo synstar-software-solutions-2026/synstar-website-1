@@ -251,14 +251,14 @@
     window.openJobDetail = (id) => {
       if (!localStorage.getItem('synstar_token')) {
         alert('Please login first to view job details and apply!');
-        window.location.href = 'login.html';
+        window.location.replace('login.html');
         return;
       }
       window.location.href = 'job-detail.html?id=' + id;
     };
 
     window.applyPublicJob = async (jobId) => {
-      if (!token) { window.location.href = 'login.html'; return; }
+      if (!token) { window.location.replace('login.html'); return; }
       const r = await fetch(`${API_BASE}/applications`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
