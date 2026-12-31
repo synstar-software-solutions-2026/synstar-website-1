@@ -59,6 +59,13 @@
       var pct = document.getElementById('preloaderPct');
       var bar = document.getElementById('preloaderBar');
       if (!pre || !pct || !bar) return;
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted || sessionStorage.getItem('introSeen') === '1') {
+          pre.style.display = 'none';
+          pre.style.opacity = '0';
+          pre.style.visibility = 'hidden';
+        }
+      });
       var val = 0;
       var timer = setInterval(function(){
         val += 2;
